@@ -33,7 +33,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // Skip Next internals, API, metadata icons and anything with a file
+  // extension. The double-escaped dot is load-bearing: a single backslash
+  // in the string literal collapses to a plain dot and the matcher then
+  // excludes every non-root path.
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\..*).*)",
+    "/((?!api|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\\..*).*)",
   ],
 };
