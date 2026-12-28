@@ -27,10 +27,7 @@ export default function AppleIcon() {
           background: BRAND_PRIMARY,
         }}
       >
-        <svg width="180" height="180" viewBox="0 0 1000 1000" fill="none">
-          <text x="500" y="690" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="560" fontWeight="800" letterSpacing="-30" fill={BRAND_INK}>SK</text>
-          <circle cx="845" cy="700" r="42" fill={BRAND_INK} />
-        </svg>
+        <div style={{ display: "flex", fontSize: 96, fontWeight: 800, letterSpacing: -2, color: BRAND_INK, fontFamily: "Arial, sans-serif" }}>SK</div>
       </div>
     ),
     size,
