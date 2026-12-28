@@ -12,13 +12,14 @@ import { Container } from "@/components/atoms/Container";
 import { CaseStudyBlock } from "@/components/organisms/CaseStudy/CaseStudyBlock";
 import { ProjectChallenges } from "@/components/organisms/CaseStudy/ProjectChallenges";
 import { ProjectSidebar } from "@/components/organisms/CaseStudy/ProjectSidebar";
-import {
-  getLocalizedProjectBySlug,
-  getLocalizedProjects,
-  VISIBLE_PROJECTS,
-} from "@/data/projects";
+import { VISIBLE_PROJECTS } from "@/data/projects";
+import { getPublicProject, getPublicProjects } from "@/lib/content-db";
 
 /** Every project in every locale — the cross product, not just the slugs. */
+// Public content can come from the admin DB, so render per request.
+// Without a DB this still renders the built-in Sohail content.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     VISIBLE_PROJECTS.map((project) => ({ locale, slug: project.slug })),
@@ -31,7 +32,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = getLocalizedProjectBySlug(slug, locale);
+  const project = await getPublicProject(slug, locale);
 
   if (!project) {
     const t = await getTranslations({ locale, namespace: "caseStudy" });
@@ -76,7 +77,7 @@ export default async function ProjectDetails({
   setRequestLocale(locale);
 
   const t = await getTranslations("caseStudy");
-  const localizedProjects = getLocalizedProjects(locale);
+  const localizedProjects = await getPublicProjects(locale);
   const index = localizedProjects.findIndex((p) => p.slug === slug);
 
   if (index === -1) notFound();

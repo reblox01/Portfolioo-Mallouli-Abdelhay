@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getArchiveProjects } from "@/data/projects";
+import { getPublicProjects } from "@/lib/content-db";
 import { ProjectGrid } from "@/components/organisms/ProjectGrid";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageShell } from "@/components/layout/PageShell";
@@ -9,6 +9,10 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SITE } from "@/data/content";
 import { localisedPath, routing } from "@/i18n/routing";
+
+// Public content can come from the admin DB, so render per request.
+// Without a DB this still renders the built-in Sohail content.
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,7 +39,15 @@ export default async function ProjectsPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("projects");
-  const projects = getArchiveProjects(locale);
+  const publicProjects = await getPublicProjects(locale);
+  const projects = publicProjects.map((project) => ({
+    slug: project.slug, title: project.title, url: project.url,
+    year: project.year, tagline: project.tagline, status: project.status,
+    categories: project.categories, stack: project.stack,
+    stackExtras: project.stackExtras, poster: project.poster,
+    cover: project.cover ?? project.gallery?.[0],
+    categoryLabels: project.categories as string[],
+  }));
 
   return (
     <PageShell>

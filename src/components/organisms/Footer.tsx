@@ -8,11 +8,14 @@ import { NameMark } from "@/components/atoms/NameMark";
 import { GlowBackdrop } from "@/components/atoms/GlowBackdrop";
 import { BackToTop } from "@/components/atoms/BackToTop";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
+import { ContactForm } from "@/components/molecules/ContactForm";
 import { NAV_LINKS, SITE } from "@/data/content";
+import { getPublicContact } from "@/lib/content-db";
 
 export async function Footer() {
   const t = await getTranslations("footer");
   const tNav = await getTranslations("nav");
+  const contact = await getPublicContact();
   const links = [
     ...NAV_LINKS.map(({ id, href }) => ({ label: tNav(id), href })),
     { label: t("faq"), href: "/#faq" },
@@ -30,12 +33,18 @@ export async function Footer() {
               <SectionHeading tone="dark" title={t("contactHeading")} description={t("contactBody")} />
             </div>
             <div className="flex min-w-0 flex-col items-start gap-3 max-sm:[&>*]:w-full max-sm:[&>*]:justify-center sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-col lg:items-start">
-              <ButtonLink href={`mailto:${SITE.email}`} size="lg">
+              <ButtonLink href={`mailto:${contact.email}`} size="lg">
                 {t("getInTouch")}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </ButtonLink>
-              <CopyEmail email={SITE.email} tone="dark" />
+              <CopyEmail email={contact.email} tone="dark" />
             </div>
+          </div>
+          <div className="px-5 pb-2 sm:px-8 lg:px-10">
+            <ContactForm labels={{
+              name: t("formName"), email: t("formEmail"), message: t("formMessage"),
+              send: t("formSend"), sent: t("formSent"), error: t("formError"),
+            }} />
           </div>
           <NameMark placement="footer" />
         </div>
@@ -47,9 +56,9 @@ export async function Footer() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">
-            <a className={linkStyle} href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a className={linkStyle} href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a className={linkStyle} href={SITE.resumeHref} download>{t("resume")} ↓</a>
+            <a className={linkStyle} href={contact.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a className={linkStyle} href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a className={linkStyle} href={contact.resumeHref} download>{t("resume")} ↓</a>
           </div>
         </nav>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-5 text-caption text-white/60">

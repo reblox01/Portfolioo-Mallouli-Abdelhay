@@ -28,7 +28,13 @@
     "resume": "Lebenslauf",
     "getInTouch": "Kontakt aufnehmen",
     "contactHeading": "Kontakt",
-    "contactBody": "Sie bauen etwas Sicheres oder stellen ein? Schreiben Sie mir kurz, um welches Projekt oder welche Stelle es geht und mit wem ich zusammenarbeiten würde."
+    "contactBody": "Sie bauen etwas Sicheres oder stellen ein? Schreiben Sie mir kurz, um welches Projekt oder welche Stelle es geht und mit wem ich zusammenarbeiten würde.",
+    "formName": "Ihr Name",
+    "formEmail": "Ihre E-Mail",
+    "formMessage": "Erzählen Sie mir vom Projekt oder der Stelle",
+    "formSend": "Nachricht senden",
+    "formSent": "Nachricht gesendet. Ich antworte per E-Mail.",
+    "formError": "Senden fehlgeschlagen. Bitte schreiben Sie mir direkt per E-Mail."
   },
   "hero": {
     "availability": "Offen für Stellen in Cybersicherheit und sicheren KI-Systemen",

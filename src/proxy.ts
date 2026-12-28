@@ -1,31 +1,39 @@
 import createMiddleware from "next-intl/middleware";
+import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "@/i18n/routing";
 
 /**
- * Locale negotiation, run before every page request.
+ * Locale negotiation plus Clerk auth context.
  *
- * Note the filename and export name: Next.js 16 renamed Middleware to Proxy,
- * so this must be `proxy.ts` exporting `proxy` — a `middleware.ts` file is
- * simply not picked up. next-intl still ships its factory under
- * `next-intl/middleware`, which is only the import path; what it returns is
- * the request handler this convention expects.
+ * English is un-prefixed at `/`, German lives under `/de`. The dashboard
+ * and sign-in routes are locale-free and must not be rewritten.
+ * Clerk middleware only runs when its keys are configured, so the public
+ * site works with zero env vars.
  */
-export const proxy = createMiddleware(routing);
+const intlMiddleware = createMiddleware(routing);
+
+function isAdminRoute(pathname: string): boolean {
+  return pathname.startsWith("/dashboard") || pathname.startsWith("/sign-in");
+}
+
+const clerkConfigured = Boolean(
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY,
+);
+
+const withClerk = clerkMiddleware(async (_auth, request) => {
+  if (isAdminRoute(request.nextUrl.pathname)) return NextResponse.next();
+  return intlMiddleware(request);
+});
+
+export function proxy(request: NextRequest) {
+  if (clerkConfigured) return withClerk(request, {} as never);
+  if (isAdminRoute(request.nextUrl.pathname)) return NextResponse.next();
+  return intlMiddleware(request);
+}
 
 export const config = {
-  /*
-   * Skip Next internals, the API surface, and anything with a file extension
-   * (images, the résumé PDF, robots.txt, sitemap.xml). Without the extension
-   * guard the locale rewrite swallows static asset requests.
-   *
-   * `icon`, `apple-icon` and `opengraph-image` must be listed by name. They
-   * are metadata routes generated at the app root, and — unlike every other
-   * asset — their URLs carry no file extension, so the dot rule does not catch
-   * them. Left out, the proxy rewrote `/icon` to `/en/icon`, which does not
-   * exist: the tab favicon 404'd on every page while the `<link>` tag looked
-   * perfectly correct in the HTML.
-   */
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\\..*).*)",
+    "/((?!api|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\..*).*)",
   ],
 };

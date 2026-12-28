@@ -14,6 +14,10 @@ import { SITE } from "@/data/content";
 import { EXPERIENCE, LANGUAGES } from "@/data/career";
 import { formatRoleTitle } from "@/utils/career";
 
+// Public content can come from the admin DB, so render per request.
+// Without a DB this still renders the built-in Sohail content.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

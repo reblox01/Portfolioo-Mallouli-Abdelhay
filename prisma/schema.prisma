@@ -1,0 +1,179 @@
+// Sohail Koutari portfolio database.
+// Mirrors the core models of his current portfolio admin (Project,
+// Certification, Experience, Education, Techstack, Contact, Admin,
+// SiteSettings, PageSEO) with bilingual EN/DE fields for this site.
+// Target database: Neon project sohail-portfolio-v2, database sohail_portfolio.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  taglineEn    String
+  taglineDe    String   @default("")
+  summaryEn    String
+  summaryDe    String   @default("")
+  roleEn       String   @default("")
+  roleDe       String   @default("")
+  year         String   @default("2026")
+  status       String   @default("Live")
+  categories   String[] @default([])
+  stack        String[] @default([])
+  stackExtras  String[] @default([])
+  highlightsEn String[] @default([])
+  highlightsDe String[] @default([])
+  problemEn    String?
+  problemDe    String?
+  solutionEn   String?
+  solutionDe   String?
+  coverSrc     String?
+  coverAltEn   String   @default("")
+  coverAltDe   String   @default("")
+  accent       String   @default("#00d4ff")
+  headlineEn   String[] @default([])
+  headlineDe   String[] @default([])
+  liveUrl      String?
+  sourceUrl    String?
+  displayUrl   String?
+  team         String?
+  featured     Boolean  @default(false)
+  published    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Experience {
+  id             String   @id @default(cuid())
+  key            String   @unique
+  company        String
+  employmentType String   @default("Leadership")
+  location       String   @default("Casablanca, Morocco")
+  startDate      DateTime
+  endDate        DateTime?
+  roleEn         String
+  roleDe         String   @default("")
+  periodEn       String
+  periodDe       String   @default("")
+  summaryEn      String
+  summaryDe      String   @default("")
+  achievementsEn String[] @default([])
+  achievementsDe String[] @default([])
+  headingsEn     String[] @default([])
+  headingsDe     String[] @default([])
+  published      Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Education {
+  id           String   @id @default(cuid())
+  key          String   @unique
+  school       String
+  location     String
+  startDate    DateTime
+  endDate      DateTime
+  programmeEn  String
+  programmeDe  String   @default("")
+  periodEn     String
+  periodDe     String   @default("")
+  detailEn     String
+  detailDe     String   @default("")
+  detailsEn    String[] @default([])
+  detailsDe    String[] @default([])
+  tech         String[] @default([])
+  published    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Certification {
+  id        String   @id @default(cuid())
+  title     String
+  issuer    String
+  date      String
+  href      String?
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Techstack {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  label     String
+  group     String   @default("practice")
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  email     String
+  github    String
+  linkedin  String
+  location  String
+  resumeHref String  @default("/resume/Sohail-Koutari-CV.pdf")
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  name      String
+  roleEn    String
+  roleDe    String   @default("")
+  bioEn     String
+  bioDe     String   @default("")
+  location  String
+  avatarUrl String?
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id           String   @id @default(cuid())
+  siteName     String
+  siteUrl      String
+  availabilityEn String @default("")
+  availabilityDe String @default("")
+  updatedAt    DateTime @updatedAt
+}
+
+model PageSEO {
+  id            String   @id @default(cuid())
+  path          String   @unique
+  titleEn       String
+  titleDe       String   @default("")
+  descriptionEn String
+  descriptionDe String   @default("")
+  updatedAt     DateTime @updatedAt
+}
+
+model Visitor {
+  id        String   @id @default(cuid())
+  path      String
+  locale    String   @default("en")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

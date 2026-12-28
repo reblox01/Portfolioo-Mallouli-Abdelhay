@@ -6,10 +6,7 @@ import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { ProjectShowcaseCard } from "@/components/molecules/ProjectShowcaseCard";
 import { localisedPath } from "@/i18n/routing";
 import { Reveal } from "@/components/motion/Reveal";
-import {
-  getLocalizedFeaturedProjects,
-  VISIBLE_PROJECTS,
-} from "@/data/projects";
+import { getPublicFeaturedProjects, getPublicProjects } from "@/lib/content-db";
 
 /**
  * Column spans on a 14-track bed, cycling 9/5 then 5/9.
@@ -46,7 +43,8 @@ const SIZES = [
 export async function ProjectShowcase() {
   const locale = await getLocale();
   const t = await getTranslations("showcase");
-  const featured = getLocalizedFeaturedProjects(locale);
+  const featured = await getPublicFeaturedProjects(locale);
+  const allProjects = await getPublicProjects(locale);
 
   return (
     <section
@@ -94,7 +92,7 @@ export async function ProjectShowcase() {
          */}
         <Reveal delay={0.1} className="mt-8 sm:mt-10">
           <ButtonLink href={localisedPath("/projects", locale)} variant="secondary" className="min-h-12 max-sm:w-full">
-            {t("viewAll", { count: VISIBLE_PROJECTS.length })}
+            {t("viewAll", { count: allProjects.length })}
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
               aria-hidden="true"

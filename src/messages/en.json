@@ -28,7 +28,13 @@
     "resume": "CV",
     "getInTouch": "Get in touch",
     "contactHeading": "Contact",
-    "contactBody": "Building something secure, or hiring? Email me a little about the project or the role and the team I would work with."
+    "contactBody": "Building something secure, or hiring? Email me a little about the project or the role and the team I would work with.",
+    "formName": "Your name",
+    "formEmail": "Your email",
+    "formMessage": "Tell me about the project or role",
+    "formSend": "Send message",
+    "formSent": "Message sent. I will reply by email.",
+    "formError": "Could not send. Please email me directly."
   },
   "hero": {
     "availability": "Open to cybersecurity and secure AI roles",

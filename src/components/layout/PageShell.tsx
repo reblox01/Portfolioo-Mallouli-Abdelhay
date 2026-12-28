@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/organisms/Navbar";
 import { Footer } from "@/components/organisms/Footer";
+import { VisitTracker } from "@/components/molecules/VisitTracker";
 
 const ScrollProgress = dynamic(
   () =>
@@ -33,6 +34,7 @@ export function PageShell({
   return (
     <>
       <ScrollProgress />
+      <VisitTracker />
       <Navbar trackSections={trackSections} darkHero={darkHero} />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
