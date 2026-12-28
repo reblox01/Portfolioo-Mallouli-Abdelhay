@@ -17,7 +17,8 @@ export function ContactForm({
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setState("sending");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -28,7 +29,7 @@ export function ContactForm({
       });
       if (!response.ok) throw new Error("failed");
       setState("sent");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch {
       setState("error");
     }
