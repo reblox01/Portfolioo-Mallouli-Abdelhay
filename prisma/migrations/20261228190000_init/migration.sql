@@ -172,8 +172,8 @@ CREATE TABLE "SiteSettings" (
     "siteUrl" TEXT NOT NULL,
     "availabilityEn" TEXT NOT NULL DEFAULT '',
     "availabilityFr" TEXT NOT NULL DEFAULT '',
-    "heroIntroEn" TEXT NOT NULL DEFAULT \'\',
-    "heroIntroFr" TEXT NOT NULL DEFAULT \'\',
+    "heroIntroEn" TEXT NOT NULL DEFAULT '',
+    "heroIntroFr" TEXT NOT NULL DEFAULT '',
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "SiteSettings_pkey" PRIMARY KEY ("id")
