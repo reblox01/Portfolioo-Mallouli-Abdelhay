@@ -15,6 +15,7 @@ export default defineConfig({
     // (postinstall) never crashes a build that has no DB env yet.
     url:
       process.env.DIRECT_URL ??
+      process.env.DATABASE_URL_UNPOOLED ??
       process.env.DATABASE_URL ??
       "postgresql://postgres:postgres@localhost:5432/portfolio",
   },
