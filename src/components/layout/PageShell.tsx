@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { getLocale } from "next-intl/server";
+import { getPublicProfile } from "@/lib/content-db";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/organisms/Navbar";
 import { Footer } from "@/components/organisms/Footer";
@@ -15,7 +17,7 @@ const ScrollProgress = dynamic(
  * Shared chrome for every route: progress bar, nav, main landmark, footer.
  * Keeps the page files focused on their own content.
  */
-export function PageShell({
+export async function PageShell({
   children,
   /** Only the home page has in-page sections to highlight. */
   trackSections = false,
@@ -31,15 +33,23 @@ export function PageShell({
   trackSections?: boolean;
   darkHero?: boolean;
 }) {
+  const locale = await getLocale();
+  const profile = await getPublicProfile(locale);
   return (
     <>
       <ScrollProgress />
       <VisitTracker />
-      <Navbar trackSections={trackSections} darkHero={darkHero} />
+      <Navbar
+        trackSections={trackSections}
+        darkHero={darkHero}
+        name={profile.name}
+        email={profile.contact.email}
+        resumeHref={profile.contact.resumeHref}
+      />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
       </main>
-      <Footer />
+      <Footer profile={profile} />
     </>
   );
 }

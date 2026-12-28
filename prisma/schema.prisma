@@ -56,7 +56,7 @@ model Experience {
   company        String
   employmentType String   @default("Leadership")
   location       String   @default("Casablanca, Morocco")
-  startDate      DateTime
+  startDate      DateTime?
   endDate        DateTime?
   roleEn         String
   roleFr         String   @default("")
@@ -145,6 +145,8 @@ model Admin {
   roleFr    String   @default("")
   bioEn     String
   bioFr     String   @default("")
+  aboutParagraphsEn String[] @default([])
+  aboutParagraphsFr String[] @default([])
   location  String
   avatarUrl String?
   updatedAt DateTime @updatedAt
@@ -156,6 +158,8 @@ model SiteSettings {
   siteUrl      String
   availabilityEn String @default("")
   availabilityFr String @default("")
+  heroIntroEn    String @default("")
+  heroIntroFr    String @default("")
   updatedAt    DateTime @updatedAt
 }
 
@@ -166,6 +170,7 @@ model PageSEO {
   titleFr       String   @default("")
   descriptionEn String
   descriptionFr String   @default("")
+  published     Boolean  @default(true)
   updatedAt     DateTime @updatedAt
 }
 

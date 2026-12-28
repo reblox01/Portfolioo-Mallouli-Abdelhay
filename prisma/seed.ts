@@ -65,7 +65,7 @@ async function main() {
   }
 
   if ((await prisma.education.count()) === 0) {
-    for (const [index, entry] of EDUCATION.entries()) {
+    for (const entry of EDUCATION) {
       const copyEn = en.career.education[entry.id];
       const copyFr = fr.career.education[entry.id];
       await prisma.education.create({
@@ -76,7 +76,7 @@ async function main() {
           periodEn: copyEn.period, periodFr: copyFr.period,
           detailEn: copyEn.detail, detailFr: copyFr.detail,
           detailsEn: copyEn.details, detailsFr: copyFr.details,
-          tech: entry.tech ?? [], published: true, sortOrder: index,
+          tech: entry.tech ?? [], published: true, sortOrder: entry.order,
         },
       });
     }
@@ -84,21 +84,21 @@ async function main() {
   }
 
   if ((await prisma.experience.count()) === 0) {
-    for (const [index, entry] of EXPERIENCE.entries()) {
+    for (const entry of EXPERIENCE) {
       const copyEn = en.career.experience[entry.id];
       const copyFr = fr.career.experience[entry.id];
       await prisma.experience.create({
         data: {
           key: entry.id, company: entry.company,
           employmentType: entry.employmentType, location: entry.location,
-          startDate: new Date(entry.startDate),
+          startDate: entry.startDate ? new Date(entry.startDate) : null,
           endDate: entry.endDate ? new Date(entry.endDate) : null,
           roleEn: copyEn.role, roleFr: copyFr.role,
           periodEn: copyEn.period, periodFr: copyFr.period,
           summaryEn: copyEn.summary, summaryFr: copyFr.summary,
           achievementsEn: copyEn.achievements, achievementsFr: copyFr.achievements,
           headingsEn: copyEn.headings, headingsFr: copyFr.headings,
-          published: true, sortOrder: index,
+          published: true, sortOrder: entry.order,
         },
       });
     }
@@ -141,8 +141,11 @@ async function main() {
     await prisma.admin.create({
       data: {
         name: SITE.name, roleEn: en.meta.role, roleFr: fr.meta.role,
-        bioEn: en.about.intro, bioFr: fr.about.intro, location: SITE.location,
-        avatarUrl: "https://github.com/reblox01.png",
+        bioEn: en.about.intro, bioFr: fr.about.intro,
+        aboutParagraphsEn: en.about.paragraphs,
+        aboutParagraphsFr: fr.about.paragraphs,
+        location: SITE.location,
+        avatarUrl: "/imgs/sohail-koutari.jpg",
       },
     });
   }
@@ -151,6 +154,7 @@ async function main() {
       data: {
         siteName: SITE.name, siteUrl: SITE.url,
         availabilityEn: en.hero.availability, availabilityFr: fr.hero.availability,
+        heroIntroEn: en.hero.intro, heroIntroFr: fr.hero.intro,
       },
     });
   }
@@ -161,6 +165,12 @@ async function main() {
           path: "/", titleEn: `${SITE.name} - ${en.meta.role}`,
           titleFr: `${SITE.name} - ${fr.meta.role}`,
           descriptionEn: en.meta.description, descriptionFr: fr.meta.description,
+        },
+        {
+          path: "/candidature", titleEn: en.candidature.metaTitle,
+          titleFr: fr.candidature.metaTitle,
+          descriptionEn: en.candidature.metaDescription,
+          descriptionFr: fr.candidature.metaDescription,
         },
         {
           path: "/projects", titleEn: en.projects.metaTitle,

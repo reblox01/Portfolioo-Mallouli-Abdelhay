@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates, localisedPath, routing } from "@/i18n/routing";
 import { SITE } from "@/data/content";
+import { getPublicPageSeo, getPublicProfile } from "@/lib/content-db";
 import { LANGUAGES } from "@/data/career";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 
@@ -42,35 +43,39 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const [profile, seo] = await Promise.all([
+    getPublicProfile(locale),
+    getPublicPageSeo("/", locale),
+  ]);
 
-  const title = `${SITE.name} - ${t("role")}`;
-  const description = t("description");
+  const title = seo?.title || `${profile.name} - ${profile.role}`;
+  const description = seo?.description || t("description");
 
   const keywords = [
     t("role"), "Sohail Koutari", "Casablanca", "Cybersecurity", "OWASP",
     "AI Agents", "MCP", "RAG", "React", "Next.js", "TypeScript", "Python",
   ];
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || profile.siteUrl || SITE.url;
 
   return {
     metadataBase: new URL(siteUrl),
     title: {
       default: title,
-      template: `%s - ${SITE.name}`,
+      template: `%s - ${profile.siteName}`,
     },
     description,
     keywords,
-    authors: [{ name: SITE.name, url: SITE.url }],
-    creator: SITE.name,
-    publisher: SITE.name,
+    authors: [{ name: profile.name, url: siteUrl }],
+    creator: profile.name,
+    publisher: profile.name,
     category: "technology",
     alternates: localeAlternates("", locale),
     openGraph: {
       title,
       description,
       url: localisedPath("", locale),
-      siteName: title,
+      siteName: profile.siteName,
       type: "website",
       locale: OG_LOCALE[locale] ?? OG_LOCALE.en,
       images: [
@@ -106,28 +111,38 @@ export async function generateMetadata({
  * Builds multi-entity JSON-LD structured data localized for the active locale.
  */
 function buildStructuredData({
+  name,
   role,
   description,
+  email,
+  siteUrl,
+  location,
+  sameAs,
 }: {
+  name: string;
   role: string;
   description: string;
+  email: string;
+  siteUrl: string;
+  location: string;
+  sameAs: string[];
 }) {
   return [
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "@id": `${SITE.url}/#person`,
-      name: SITE.name,
+      "@id": `${siteUrl}/#person`,
+      name,
       jobTitle: role,
       description,
-      email: `mailto:${SITE.email}`,
-      url: SITE.url,
+      email: `mailto:${email}`,
+      url: siteUrl,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Casablanca",
+        addressLocality: location.split(",")[0] || "Casablanca",
         addressCountry: "Morocco",
       },
-      sameAs: [SITE.github, SITE.linkedin],
+      sameAs,
       knowsAbout: [
         "Cybersecurity", "Application Security", "OWASP", "Pentesting",
         "Secure AI Agent Systems", "MCP Connectors", "RAG",
@@ -143,11 +158,11 @@ function buildStructuredData({
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": `${SITE.url}/#website`,
-      url: SITE.url,
-      name: `${SITE.name} - ${role}`,
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: `${name} - ${role}`,
       publisher: {
-        "@id": `${SITE.url}/#person`,
+        "@id": `${siteUrl}/#person`,
       },
       inLanguage: ["en", "fr"],
     },
@@ -191,9 +206,15 @@ export default async function RootLayout({
   const t = await getTranslations({ locale, namespace: "nav" });
   const tMeta = await getTranslations({ locale, namespace: "meta" });
   const { nav, common, career, journey, certifications, projects, caseStudy } = await getMessages();
+  const profile = await getPublicProfile(locale);
   const structuredData = buildStructuredData({
-    role: tMeta("role"),
+    name: profile.name,
+    role: profile.role,
     description: tMeta("description"),
+    email: profile.contact.email,
+    siteUrl: profile.siteUrl || SITE.url,
+    location: profile.location,
+    sameAs: [profile.contact.github, profile.contact.linkedin],
   });
 
   return (

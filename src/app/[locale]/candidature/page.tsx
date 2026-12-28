@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { routing } from "@/i18n/routing";
@@ -9,10 +9,12 @@ import { PageHeader } from "@/components/atoms/Container";
 import { ButtonLink } from "@/components/atoms/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
-import { TECH } from "@/lib/tech-icons";
-import { SITE } from "@/data/content";
-import { EXPERIENCE, LANGUAGES } from "@/data/career";
-import { formatRoleTitle } from "@/utils/career";
+import { LANGUAGES } from "@/data/career";
+import {
+  getPublicExperience,
+  getPublicPageSeo,
+  getPublicProfile,
+} from "@/lib/content-db";
 
 // Public content can come from the admin DB, so render per request.
 // Without a DB this still renders the built-in Sohail content.
@@ -29,10 +31,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "candidature" });
+  const seo = await getPublicPageSeo("/candidature", locale);
 
   // Shared directly with employers. Keep crawlers able to read the noindex directive.
   return {
-    ...pageMetadata("/candidature", locale, t("metaTitle"), t("metaDescription")),
+    ...pageMetadata(
+      "/candidature",
+      locale,
+      seo?.title || t("metaTitle"),
+      seo?.description || t("metaDescription"),
+    ),
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   };
 }
@@ -55,6 +63,10 @@ export default async function CandidaturePage({
   const t = await getTranslations("candidature");
   const tCareer = await getTranslations("career");
   const pitch = t.raw("pitch") as string[];
+  const [profile, experience] = await Promise.all([
+    getPublicProfile(locale),
+    getPublicExperience(locale),
+  ]);
 
   return (
     <PageShell>
@@ -86,20 +98,10 @@ export default async function CandidaturePage({
         {/* Actions */}
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ButtonLink href={SITE.resumeHref} size="lg" className="max-[360px]:pr-3 max-[360px]:text-sm">
+            <ButtonLink href={profile.contact.resumeHref} size="lg" className="max-[360px]:pr-3 max-[360px]:text-sm">
               <Download className="h-4 w-4" aria-hidden="true" />
               {t("downloadResume")}
             </ButtonLink>
-            {SITE.schedulingHref && (
-              <ButtonLink
-                href={SITE.schedulingHref}
-                variant="secondary"
-                size="lg"
-              >
-                {t("scheduleCall")}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-            )}
           </div>
         </Reveal>
 
@@ -130,27 +132,23 @@ export default async function CandidaturePage({
             <h2 className="content-title">{t("experience")}</h2>
 
             <ol className="mt-5 space-y-10">
-              {EXPERIENCE.map((job) => {
-                const achievements = tCareer.raw(
-                  `experience.${job.id}.achievements`,
-                ) as string[];
-                return (
-                  <li key={`${job.company}-${job.startDate}`}>
+              {experience.map((job) => (
+                  <li key={job.key}>
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                       <h3 className="text-lead font-medium text-ink">
-                        {formatRoleTitle(job, tCareer)}
+                        {job.role}
                       </h3>
                       <span className="shrink-0 font-mono text-xs text-muted">
-                        {tCareer(`experience.${job.id}.period`)}
+                        {job.period}
                       </span>
                     </div>
 
                     <p className="mt-1 text-sm text-secondary">
-                      {job.company} · {job.location}
+                      {[job.company, job.location].filter(Boolean).join(" · ")}
                     </p>
 
                     <ul className="mt-4 space-y-2.5">
-                      {achievements.map((achievement) => (
+                      {job.achievements.map((achievement) => (
                         <li
                           key={achievement}
                           className="flex gap-3 text-pretty text-body leading-[1.65] text-secondary"
@@ -163,27 +161,8 @@ export default async function CandidaturePage({
                         </li>
                       ))}
                     </ul>
-
-                  <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                    {job.stack.map((tech) => {
-                      const { Icon, label } = TECH[tech];
-                      return (
-                        <li
-                          key={tech}
-                          className="flex items-center gap-1.5 text-caption text-secondary"
-                        >
-                          <Icon
-                            className="h-3.5 w-3.5 text-muted"
-                            aria-hidden="true"
-                          />
-                          {label}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </li>
-                );
-              })}
+                  </li>
+                ))}
             </ol>
           </section>
         </Reveal>
@@ -222,7 +201,7 @@ export default async function CandidaturePage({
               })}
             </p>
             <div className="mt-7">
-              <CopyEmail email={SITE.email} />
+              <CopyEmail email={profile.contact.email} />
             </div>
           </section>
         </Reveal>

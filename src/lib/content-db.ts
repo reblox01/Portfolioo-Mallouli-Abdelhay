@@ -6,7 +6,9 @@ import {
   type ProjectCategory,
   type ProjectStatus,
 } from "@/data/projects";
-import { CERTIFICATIONS, type Certification } from "@/data/career";
+import { CERTIFICATIONS, EXPERIENCE, type Certification } from "@/data/career";
+import enMessages from "@/messages/en.json";
+import frMessages from "@/messages/fr.json";
 import { SKILL_GROUPS, SKILLS } from "@/data/skills";
 import { SITE } from "@/data/content";
 import type { TechKey } from "@/lib/tech-icons";
@@ -215,19 +217,22 @@ export async function getPublicMilestones(
         period: pick(locale, row.periodEn, row.periodFr),
         title: pick(locale, row.programmeEn, row.programmeFr),
         detail: pick(locale, row.detailEn, row.detailFr),
-        meta: `${row.school} · ${row.location}`,
-        sortKey: row.startDate.getTime(),
+        meta: [row.school, row.location].filter(Boolean).join(" · "),
+        sortKey: row.sortOrder,
         details: pickList(locale, row.detailsEn, row.detailsFr),
         tech: row.tech,
       })),
       ...experience.map((row) => ({
         kind: "Role" as const,
-        year: String(row.startDate.getFullYear()),
+        // No invented dates: dateless entries show their period label.
+        year: row.startDate
+          ? String(row.startDate.getFullYear())
+          : pick(locale, row.periodEn, row.periodFr),
         period: pick(locale, row.periodEn, row.periodFr),
         title: pick(locale, row.roleEn, row.roleFr),
         detail: pick(locale, row.summaryEn, row.summaryFr),
-        meta: `${row.company} · ${row.location}`,
-        sortKey: row.startDate.getTime(),
+        meta: [row.company, row.location].filter(Boolean).join(" · "),
+        sortKey: row.sortOrder,
         details: pickList(locale, row.achievementsEn, row.achievementsFr),
         headings: pickList(locale, row.headingsEn, row.headingsFr),
         tech: [],
@@ -240,3 +245,143 @@ export async function getPublicMilestones(
 }
 
 export { localizeProject };
+
+export interface PublicProfile {
+  name: string;
+  role: string;
+  bio: string;
+  aboutParagraphs: string[];
+  location: string;
+  avatarUrl: string;
+  siteName: string;
+  siteUrl: string;
+  availability: string;
+  heroIntro: string;
+  contact: PublicContact;
+}
+
+/**
+ * Admin profile, site settings and contact from the DB, with the built-in
+ * Sohail content as fallback. Drives navbar, hero, about, footer and layout
+ * metadata, so editing the dashboard actually changes the public site.
+ */
+export async function getPublicProfile(locale: string): Promise<PublicProfile> {
+  const messages = locale === "fr" ? frMessages : enMessages;
+  const contact = await getPublicContact();
+  const fallback: PublicProfile = {
+    name: SITE.name,
+    role: messages.meta.role,
+    bio: messages.about.intro,
+    aboutParagraphs: messages.about.paragraphs,
+    location: SITE.location,
+    avatarUrl: "/imgs/sohail-koutari.jpg",
+    siteName: SITE.name,
+    siteUrl: SITE.url,
+    availability: messages.hero.availability,
+    heroIntro: messages.hero.intro,
+    contact,
+  };
+  const db = getDb();
+  if (!db) return fallback;
+  try {
+    const [admin, settings] = await Promise.all([
+      db.admin.findFirst({ orderBy: { updatedAt: "desc" } }),
+      db.siteSettings.findFirst({ orderBy: { updatedAt: "desc" } }),
+    ]);
+    return {
+      name: admin?.name || fallback.name,
+      role: admin ? pick(locale, admin.roleEn, admin.roleFr) || fallback.role : fallback.role,
+      bio: admin ? pick(locale, admin.bioEn, admin.bioFr) || fallback.bio : fallback.bio,
+      aboutParagraphs: admin
+        ? pickList(locale, admin.aboutParagraphsEn, admin.aboutParagraphsFr).length > 0
+          ? pickList(locale, admin.aboutParagraphsEn, admin.aboutParagraphsFr)
+          : fallback.aboutParagraphs
+        : fallback.aboutParagraphs,
+      location: admin?.location || fallback.location,
+      avatarUrl: admin?.avatarUrl || fallback.avatarUrl,
+      siteName: settings?.siteName || fallback.siteName,
+      siteUrl: settings?.siteUrl || fallback.siteUrl,
+      availability: settings
+        ? pick(locale, settings.availabilityEn, settings.availabilityFr) || fallback.availability
+        : fallback.availability,
+      heroIntro: settings
+        ? pick(locale, settings.heroIntroEn, settings.heroIntroFr) || fallback.heroIntro
+        : fallback.heroIntro,
+      contact,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export interface PublicPageSeo { title: string; description: string }
+
+/** Published PageSEO row for a path, or null to use static metadata. */
+export async function getPublicPageSeo(
+  path: string,
+  locale: string,
+): Promise<PublicPageSeo | null> {
+  const db = getDb();
+  if (!db) return null;
+  try {
+    const row = await db.pageSEO.findFirst({ where: { path, published: true } });
+    if (!row) return null;
+    return {
+      title: pick(locale, row.titleEn, row.titleFr),
+      description: pick(locale, row.descriptionEn, row.descriptionFr),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export interface PublicExperience {
+  key: string;
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  summary: string;
+  achievements: string[];
+}
+
+/** Published experience for the candidature page, DB first, static fallback. */
+export async function getPublicExperience(
+  locale: string,
+): Promise<PublicExperience[]> {
+  const db = getDb();
+  if (db) {
+    try {
+      const rows = await db.experience.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+      });
+      if (rows.length > 0) {
+        return rows.map((row) => ({
+          key: row.key,
+          role: pick(locale, row.roleEn, row.roleFr),
+          company: row.company,
+          location: row.location,
+          period: pick(locale, row.periodEn, row.periodFr),
+          summary: pick(locale, row.summaryEn, row.summaryFr),
+          achievements: pickList(locale, row.achievementsEn, row.achievementsFr),
+        }));
+      }
+    } catch { /* fall back */ }
+  }
+  const messages = locale === "fr" ? frMessages : enMessages;
+  return [...EXPERIENCE]
+    .sort((a, b) => a.order - b.order)
+    .map((entry) => {
+      const copy = messages.career.experience[entry.id];
+      return {
+        key: entry.id,
+        role: copy.role,
+        company: entry.company,
+        location: entry.location,
+        period: copy.period,
+        summary: copy.summary,
+        achievements: copy.achievements,
+      };
+    });
+}

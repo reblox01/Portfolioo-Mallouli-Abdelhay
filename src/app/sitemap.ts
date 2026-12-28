@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { localisedPath, routing } from "@/i18n/routing";
 import { SITE } from "@/data/content";
+import { getPublicProfile } from "@/lib/content-db";
 import { VISIBLE_PROJECTS } from "@/data/projects";
 
 /**
@@ -12,9 +13,11 @@ import { VISIBLE_PROJECTS } from "@/data/projects";
  * English and French URLs as translations of one page rather than as duplicate
  * content competing with each other.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const profile = await getPublicProfile("en");
+  const base = profile.siteUrl || SITE.url;
   const absolute = (path: string, locale: string) =>
-    new URL(localisedPath(path, locale), SITE.url).href;
+    new URL(localisedPath(path, locale), base).href;
   const pages = [
     "", "/projects",
     ...VISIBLE_PROJECTS.map(({ slug }) => "/projects/" + slug),

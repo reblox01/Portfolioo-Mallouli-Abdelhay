@@ -58,7 +58,8 @@
       "Full-time": "Temps plein",
       "Internship": "Stage",
       "Leadership": "Leadership",
-      "remote": "à distance"
+      "remote": "à distance",
+      "Current": "Actuel"
     },
     "experience": {
       "enactus": {
@@ -88,6 +89,32 @@
         "period": "Déc. 2026 - Aujourd'hui",
         "role": "Ambassadeur Hult Prize et chef d'équipe",
         "summary": "Ambassadeur du Hult Prize sur le campus de l'EMSI Casablanca et chef de l'équipe derrière Joffer.ma, vainqueur du Starthon du 5 décembre 2026."
+      },
+      "exocoms": {
+        "role": "Stagiaire développeur logiciel",
+        "period": "Stage",
+        "summary": "Stage chez EXOCOMS Group, sur un module de débranding Odoo et en appui à l'équipe sur des projets web clients.",
+        "achievements": [
+          "Conception et test d'un module de débranding Odoo avec l'équipe.",
+          "Aide à un collègue pour préparer un entretien freelance, en expliquant comment un thème de boutique avait été construit."
+        ],
+        "headings": [
+          "Module Odoo",
+          "Appui à l'équipe"
+        ]
+      },
+      "matissar": {
+        "role": "Développeur web et revue de sécurité",
+        "period": "Actuel",
+        "summary": "Travail actuel avec Matissar : développement web et revue de sécurité, avec des constats signalés directement à la direction pour correction.",
+        "achievements": [
+          "Signalement de constats de sécurité sur un site de l'entreprise à son directeur, avec les corrections prioritaires.",
+          "Travail web en parallèle de la revue de sécurité, pour que les corrections arrivent dans le produit et non dans un rapport."
+        ],
+        "headings": [
+          "Constats de sécurité",
+          "Travail web"
+        ]
       }
     },
     "languages": {

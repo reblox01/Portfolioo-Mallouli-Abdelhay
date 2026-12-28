@@ -14,6 +14,7 @@ export type SocialKey = (typeof SOCIAL_ITEMS)[number]["key"];
 export function SocialLinks({
   labels,
   className,
+  hrefs,
 }: {
   /**
    * Sr-only label for each key. Pass the result of `t("github")` etc.
@@ -22,10 +23,14 @@ export function SocialLinks({
    */
   labels: Record<SocialKey, string>;
   className?: string;
+  /** DB contact overrides; falls back to the built-in SITE links. */
+  hrefs?: Partial<Record<SocialKey, string>>;
 }) {
   return (
     <ul className={cn("flex items-center gap-3", className)}>
-      {SOCIAL_ITEMS.map(({ key, href, Icon }) => (
+      {SOCIAL_ITEMS.map(({ key, href: fallbackHref, Icon }) => {
+        const href = hrefs?.[key] ?? fallbackHref;
+        return (
         <li key={key}>
           <a
             href={href}
@@ -37,7 +42,8 @@ export function SocialLinks({
             <span className="sr-only">{labels[key]}</span>
           </a>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

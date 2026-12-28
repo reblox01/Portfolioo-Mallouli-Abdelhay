@@ -70,9 +70,9 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     fields: [
       text("key", "Key", true), text("company", "Company", true),
       { name: "employmentType", label: "Type", type: "select",
-        options: ["Leadership", "Full-time", "Contract", "Internship", "Freelance"] },
+        options: ["Leadership", "Full-time", "Contract", "Internship", "Freelance", "Current"] },
       text("location", "Location"),
-      date("startDate", "Start date", true), date("endDate", "End date"),
+      date("startDate", "Start date"), date("endDate", "End date"),
       text("roleEn", "Role (EN)", true), text("roleFr", "Role (FR)"),
       text("periodEn", "Period (EN)", true), text("periodFr", "Period (FR)"),
       area("summaryEn", "Summary (EN)", true), area("summaryFr", "Summary (FR)"),
@@ -119,12 +119,13 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   },
   {
     slug: "seo", model: "pageSEO", title: "Page SEO",
-    titleField: "path", subtitleField: "titleEn", publishable: false,
+    titleField: "path", subtitleField: "titleEn", publishable: true,
     fields: [
       text("path", "Path", true),
       text("titleEn", "Title (EN)", true), text("titleFr", "Title (FR)"),
       area("descriptionEn", "Description (EN)", true),
       area("descriptionFr", "Description (FR)"),
+      check("published", "Published"),
     ],
   },
 ];
@@ -142,8 +143,11 @@ export const SINGLETON_SECTIONS = [
     slug: "profile", model: "admin", title: "Admin profile",
     fields: [
       text("name", "Name", true), text("roleEn", "Role (EN)", true),
-      text("roleFr", "Role (FR)"), area("bioEn", "Bio (EN)", true),
-      area("bioFr", "Bio (FR)"), text("location", "Location", true),
+      text("roleFr", "Role (FR)"), area("bioEn", "About intro (EN)", true),
+      area("bioFr", "About intro (FR)"),
+      list("aboutParagraphsEn", "About paragraphs (EN)"),
+      list("aboutParagraphsFr", "About paragraphs (FR)"),
+      text("location", "Location", true),
       text("avatarUrl", "Avatar URL"),
     ],
   },
@@ -153,6 +157,8 @@ export const SINGLETON_SECTIONS = [
       text("siteName", "Site name", true), text("siteUrl", "Site URL", true),
       text("availabilityEn", "Availability (EN)"),
       text("availabilityFr", "Availability (FR)"),
+      area("heroIntroEn", "Hero intro (EN)"),
+      area("heroIntroFr", "Hero intro (FR)"),
     ],
   },
 ] as const;

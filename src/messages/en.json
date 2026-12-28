@@ -80,7 +80,8 @@
       "Internship": "Internship",
       "Freelance": "Freelance",
       "Leadership": "Leadership",
-      "remote": "remote"
+      "remote": "remote",
+      "Current": "Current"
     },
     "education": {
       "ofppt": {
@@ -130,6 +131,32 @@
         "headings": [
           "Starthon win",
           "Ambassador"
+        ]
+      },
+      "exocoms": {
+        "role": "Software Developer Intern",
+        "period": "Internship",
+        "summary": "Internship at EXOCOMS Group, working on an Odoo debranding module and supporting the team on client web work.",
+        "achievements": [
+          "Built and tested an Odoo debranding module with the team.",
+          "Helped a colleague prepare for a freelance interview by explaining how a storefront theme was built."
+        ],
+        "headings": [
+          "Odoo module",
+          "Team support"
+        ]
+      },
+      "matissar": {
+        "role": "Web Developer and Security Reviewer",
+        "period": "Current",
+        "summary": "Current work with Matissar: web development and security review, with findings flagged directly to management for fixing.",
+        "achievements": [
+          "Flagged security findings on a company web property to its director, with the fixes that matter first.",
+          "Web work alongside the security review, so fixes land in the product, not in a report."
+        ],
+        "headings": [
+          "Security findings",
+          "Web work"
         ]
       }
     },

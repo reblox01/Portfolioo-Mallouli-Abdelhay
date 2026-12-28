@@ -49,7 +49,7 @@ CREATE TABLE "Experience" (
     "company" TEXT NOT NULL,
     "employmentType" TEXT NOT NULL DEFAULT 'Leadership',
     "location" TEXT NOT NULL DEFAULT 'Casablanca, Morocco',
-    "startDate" TIMESTAMP(3) NOT NULL,
+    "startDate" TIMESTAMP(3),
     "endDate" TIMESTAMP(3),
     "roleEn" TEXT NOT NULL,
     "roleFr" TEXT NOT NULL DEFAULT '',
@@ -156,6 +156,8 @@ CREATE TABLE "Admin" (
     "roleFr" TEXT NOT NULL DEFAULT '',
     "bioEn" TEXT NOT NULL,
     "bioFr" TEXT NOT NULL DEFAULT '',
+    "aboutParagraphsEn" TEXT[] DEFAULT ARRAY[]::TEXT[],
+    "aboutParagraphsFr" TEXT[] DEFAULT ARRAY[]::TEXT[],
     "location" TEXT NOT NULL,
     "avatarUrl" TEXT,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -170,6 +172,8 @@ CREATE TABLE "SiteSettings" (
     "siteUrl" TEXT NOT NULL,
     "availabilityEn" TEXT NOT NULL DEFAULT '',
     "availabilityFr" TEXT NOT NULL DEFAULT '',
+    "heroIntroEn" TEXT NOT NULL DEFAULT \'\',
+    "heroIntroFr" TEXT NOT NULL DEFAULT \'\',
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "SiteSettings_pkey" PRIMARY KEY ("id")
@@ -183,6 +187,7 @@ CREATE TABLE "PageSEO" (
     "titleFr" TEXT NOT NULL DEFAULT '',
     "descriptionEn" TEXT NOT NULL,
     "descriptionFr" TEXT NOT NULL DEFAULT '',
+    "published" BOOLEAN NOT NULL DEFAULT true,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "PageSEO_pkey" PRIMARY KEY ("id")

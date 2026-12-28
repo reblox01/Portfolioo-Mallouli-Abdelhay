@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPublicProjects } from "@/lib/content-db";
+import { getPublicPageSeo, getPublicProjects } from "@/lib/content-db";
 import { ProjectGrid } from "@/components/organisms/ProjectGrid";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageShell } from "@/components/layout/PageShell";
@@ -25,8 +25,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projects" });
+  const seo = await getPublicPageSeo("/projects", locale);
 
-  return pageMetadata("/projects", locale, t("metaTitle"), t("metaDescription"));
+  return pageMetadata(
+    "/projects",
+    locale,
+    seo?.title || t("metaTitle"),
+    seo?.description || t("metaDescription"),
+  );
 }
 
 /** /projects — searchable archive. */

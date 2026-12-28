@@ -3,6 +3,8 @@ import type { TechKey } from "@/lib/tech-icons";
 // Dates drive Journey ordering. Display copy and period labels live in the locale files.
 export interface EducationEntry {
   id: "ofppt" | "emsi";
+  /** Unified journey order across education and experience. */
+  order: number;
   school: string;
   startDate: string;
   endDate: string;
@@ -14,6 +16,7 @@ export interface EducationEntry {
 export const EDUCATION: EducationEntry[] = [
   {
     id: "ofppt",
+    order: 0,
     school: "OFPPT, ISTA Settat",
     startDate: "2022-09-01",
     endDate: "2024-06-30",
@@ -23,6 +26,7 @@ export const EDUCATION: EducationEntry[] = [
   },
   {
     id: "emsi",
+    order: 2,
     school: "EMSI Casablanca",
     startDate: "2025-09-01",
     endDate: "2028-06-30",
@@ -32,11 +36,14 @@ export const EDUCATION: EducationEntry[] = [
 ];
 
 export interface ExperienceEntry {
-  id: "enactus" | "hult";
+  id: "enactus" | "hult" | "exocoms" | "matissar";
+  /** Unified journey order across education and experience. */
+  order: number;
   company: string;
-  employmentType: "Full-time" | "Contract" | "Internship" | "Freelance" | "Leadership";
+  employmentType: "Full-time" | "Contract" | "Internship" | "Freelance" | "Leadership" | "Current";
   remote?: boolean;
-  startDate: string;
+  /** Omitted when no honest date range is known; period label carries it. */
+  startDate?: string;
   endDate?: string;
   location: string;
   stack: TechKey[];
@@ -45,7 +52,16 @@ export interface ExperienceEntry {
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
+    id: "exocoms",
+    order: 1,
+    company: "EXOCOMS Group",
+    employmentType: "Internship",
+    location: "",
+    stack: [],
+  },
+  {
     id: "enactus",
+    order: 3,
     company: "Enactus EMSI Casablanca",
     employmentType: "Leadership",
     startDate: "2026-09-01",
@@ -53,7 +69,16 @@ export const EXPERIENCE: ExperienceEntry[] = [
     stack: [],
   },
   {
+    id: "matissar",
+    order: 4,
+    company: "Matissar",
+    employmentType: "Current",
+    location: "",
+    stack: [],
+  },
+  {
     id: "hult",
+    order: 5,
     company: "Hult Prize, EMSI Casablanca",
     employmentType: "Leadership",
     startDate: "2026-12-01",

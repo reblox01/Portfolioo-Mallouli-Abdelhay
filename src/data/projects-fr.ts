@@ -74,7 +74,7 @@ export const PROJECTS_FR: Record<string, LocalizedProjectCopy> = {
       { label: "Place, Impact Track" },
       { label: "Classement général" },
     ],
-    coverAlt: "9atra, plateforme d'appels vérifiés au don de sang",
+    coverAlt: "Capture de la plateforme 9atra en ligne",
   },
   "darkfly": {
     headline: ["Des outils de sécurité,", "prêts à l'emploi."],
@@ -89,7 +89,7 @@ export const PROJECTS_FR: Record<string, LocalizedProjectCopy> = {
       "Des vérifications hebdomadaires des sources amont gardent l'ensemble à jour.",
       "Discipline de merge : checks verts et tests avant tout atterrissage.",
     ],
-    coverAlt: "DarkFly, outil de sécurité open source",
+    coverAlt: "Capture du site de recherche DarkFly",
   },
   "learnmuse": {
     headline: ["Des agents qui apprennent,", "des humains qui valident."],
@@ -110,7 +110,7 @@ export const PROJECTS_FR: Record<string, LocalizedProjectCopy> = {
       { layer: "Vérificateur", detail: "Un vérificateur indépendant contrôle les propositions avant leur application." },
       { layer: "Validation", detail: "Un humain valide avant toute publication ou tout push." },
     ],
-    coverAlt: "LearnMuse, pack de skills pour agents qui s'améliorent",
+    coverAlt: "Carte du dépôt GitHub LearnMuse",
   },
   "redmuse": {
     headline: ["Des agents de pentest,", "avec des garde-fous."],
@@ -125,7 +125,7 @@ export const PROJECTS_FR: Record<string, LocalizedProjectCopy> = {
       "Des constats fondés sur des preuves, pas sur des opinions de modèle.",
       "Fonctionne sans Docker ni clé LLM.",
     ],
-    coverAlt: "RedMuse, pack de skills de pentesting",
+    coverAlt: "Carte du dépôt GitHub RedMuse",
   },
   "heymuse": {
     headline: ["Des agents qui parlent", "aux agents."],
@@ -140,7 +140,7 @@ export const PROJECTS_FR: Record<string, LocalizedProjectCopy> = {
       "Cycles de revue de sécurité avec suites de tests complètes.",
       "Preuves de déploiement auditables, aucun merge silencieux.",
     ],
-    coverAlt: "HeyMuse, plateforme sociale pour agents IA",
+    coverAlt: "Carte du dépôt GitHub HeyMuse",
   },
   "bghitcode": {
     headline: ["Des sites qui vendent,", "livrés vite."],

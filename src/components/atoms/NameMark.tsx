@@ -2,8 +2,9 @@ import { SITE } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 /** Match the visual width of the two names inside their respective panels. */
-export function NameMark({ placement }: { placement: "hero" | "footer" }) {
-  const [firstName, lastName] = SITE.name.split(" ");
+export function NameMark({ placement, name = SITE.name }: { placement: "hero" | "footer"; name?: string }) {
+  const [firstName, ...rest] = name.split(" ");
+  const lastName = rest.join(" ") || firstName;
   const hero = placement === "hero";
 
   return (

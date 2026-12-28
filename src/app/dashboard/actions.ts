@@ -62,10 +62,12 @@ function parseFields(fields: readonly AdminField[], form: FormData) {
 const STRING_DEFAULTS: Record<string, string> = {
   taglineFr: "", summaryFr: "", roleEn: "", roleFr: "", year: "2026",
   status: "Live", coverAltEn: "", coverAltFr: "", accent: "#00d4ff",
-  employmentType: "Leadership", location: "Casablanca, Morocco",
+  employmentType: "Leadership", location: "",
   periodFr: "", programmeFr: "", detailFr: "", group: "practice",
   resumeHref: "/resume/Sohail-Koutari-CV.pdf",
   availabilityEn: "", availabilityFr: "",
+  heroIntroEn: "", heroIntroFr: "", titleFr: "", descriptionFr: "",
+  bioFr: "", siteName: "", siteUrl: "",
 };
 
 function fillDefaults(data: Record<string, unknown>) {

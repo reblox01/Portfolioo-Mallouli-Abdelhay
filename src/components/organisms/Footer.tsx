@@ -9,13 +9,15 @@ import { GlowBackdrop } from "@/components/atoms/GlowBackdrop";
 import { BackToTop } from "@/components/atoms/BackToTop";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
 import { ContactForm } from "@/components/molecules/ContactForm";
-import { NAV_LINKS, SITE } from "@/data/content";
-import { getPublicContact } from "@/lib/content-db";
+import { NAV_LINKS } from "@/data/content";
+import { getPublicProfile, type PublicProfile } from "@/lib/content-db";
+import { getLocale } from "next-intl/server";
 
-export async function Footer() {
+export async function Footer({ profile: given }: { profile?: PublicProfile } = {}) {
   const t = await getTranslations("footer");
   const tNav = await getTranslations("nav");
-  const contact = await getPublicContact();
+  const profile = given ?? (await getPublicProfile(await getLocale()));
+  const contact = profile.contact;
   const links = [
     ...NAV_LINKS.map(({ id, href }) => ({ label: tNav(id), href })),
     { label: t("faq"), href: "/#faq" },
@@ -46,7 +48,7 @@ export async function Footer() {
               send: t("formSend"), sent: t("formSent"), error: t("formError"),
             }} />
           </div>
-          <NameMark placement="footer" />
+          <NameMark placement="footer" name={profile.name} />
         </div>
 
         <nav aria-label={t("label")} className="mt-6 flex flex-col gap-4 sm:mt-8 lg:flex-row lg:items-center lg:justify-between">
@@ -62,7 +64,7 @@ export async function Footer() {
           </div>
         </nav>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-5 text-caption text-white/60">
-          <p>© {new Date().getFullYear()} <Link prefetch={false} href="/" className="hover:text-white">{SITE.name}</Link></p>
+          <p>© {new Date().getFullYear()} <Link prefetch={false} href="/" className="hover:text-white">{profile.name}</Link></p>
           <BackToTop label={tNav("backToTop")} />
         </div>
       </Container>

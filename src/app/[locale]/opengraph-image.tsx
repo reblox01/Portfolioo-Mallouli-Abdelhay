@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { getTranslations } from "next-intl/server";
 import { BRAND_INK, BRAND_PRIMARY } from "@/lib/brand";
 import { routing } from "@/i18n/routing";
 import { SITE } from "@/data/content";
+import { getPublicProfile } from "@/lib/content-db";
 
 /**
  * The social share card.
@@ -36,7 +36,7 @@ export default async function OpengraphImage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
+  const profile = await getPublicProfile(locale);
 
   return new ImageResponse(
     (
@@ -79,7 +79,7 @@ export default async function OpengraphImage({
             </svg>
           </div>
           <span style={{ fontSize: 30, color: "#ffffff", letterSpacing: -0.5 }}>
-            {SITE.name}
+            {profile.name}
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export default async function OpengraphImage({
               lineHeight: 1.05,
             }}
           >
-            {t("role")}
+            {profile.role}
           </span>
 
           {/* The accent rule — the one piece of brand colour in the frame. */}
@@ -106,7 +106,7 @@ export default async function OpengraphImage({
           />
 
           <span style={{ fontSize: 30, color: "rgba(255,255,255,0.65)" }}>
-            {SITE.location}
+            {profile.location}
           </span>
         </div>
       </div>
