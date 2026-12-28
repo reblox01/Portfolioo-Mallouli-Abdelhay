@@ -132,7 +132,7 @@ export const PROJECTS: Project[] = [
       tradeoff: "Manual pilots are slow, but they prove willingness before scaling the platform.",
     }],
     metrics: [{ value: 1, suffix: "st", label: "Place, Starthon, 5 Dec 2026" }],
-    links: { source: "https://github.com/reblox01/joffer-talent-challenge" },
+    links: {  },
   },
   {
     slug: "9atra",
@@ -289,7 +289,7 @@ export const PROJECTS: Project[] = [
       "Internal CRM for leads, clients and delivery.",
       "Real client work across retail, services and education.",
     ],
-    links: { live: "https://bghitcode.com", source: "https://github.com/reblox01/bghitcode" },
+    links: { live: "https://bghitcode.com",  },
   },
 ];
 

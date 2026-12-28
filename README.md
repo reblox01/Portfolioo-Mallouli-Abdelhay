@@ -60,8 +60,8 @@ seed once against the Neon database.
 
 When `DATABASE_URL` is set, public pages read published content from the
 database and revalidate after admin changes. Drafts stay hidden, deletions
-disappear from the public site immediately, and the seed only upserts by
-slug/key for first setup. When the database or Clerk env is absent, the
+disappear from the public site immediately, and the seed only fills empty
+tables on first setup, so re-running it never resurrects deleted records. When the database or Clerk env is absent, the
 public site falls back to the built-in Sohail content and `/dashboard`
 shows a setup-needed page instead of crashing.
 
