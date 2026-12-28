@@ -339,8 +339,8 @@ html:has(main :target) .nav-initial {
 
 /* Section anchors already clear the floating header via scroll-padding. */
 main :is(section, div)[id] { scroll-margin-top: 0; }
-:lang(de):is(p, h1, h2, h3, summary, dd) { overflow-wrap: anywhere; }
-:lang(de):is(p, dd) { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+:lang(fr):is(p, h1, h2, h3, summary, dd) { overflow-wrap: anywhere; }
+:lang(fr):is(p, dd) { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 @media (pointer: coarse) {
   :where(a, button, summary) { touch-action: manipulation; }
 }
