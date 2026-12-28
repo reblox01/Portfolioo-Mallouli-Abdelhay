@@ -1,14 +1,14 @@
 {
   "meta": {
-    "role": "Softwareentwickler",
-    "description": "Abdelhay Mallouli ist Softwareentwickler in Tanger, Marokko. Seine Schwerpunkte sind Webanwendungen, C# und .NET."
+    "role": "Cybersecurity Engineer",
+    "description": "Sohail Koutari ist Cybersecurity Engineer in Casablanca, Marokko, und entwickelt sichere KI-Agentensysteme und Full-Stack-Produkte."
   },
   "nav": {
     "work": "Projekte",
     "skills": "Kenntnisse",
     "about": "Über mich",
     "journey": "Werdegang",
-    "home": "{name} — Startseite",
+    "home": "{name} - Startseite",
     "primary": "Hauptnavigation",
     "mobile": "Mobile Navigation",
     "openMenu": "Menü öffnen",
@@ -28,12 +28,12 @@
     "resume": "Lebenslauf",
     "getInTouch": "Kontakt aufnehmen",
     "contactHeading": "Kontakt",
-    "contactBody": "Sie suchen einen Entwickler? Schreiben Sie mir kurz, um welche Stelle es geht und mit wem ich zusammenarbeiten würde."
+    "contactBody": "Sie bauen etwas Sicheres oder stellen ein? Schreiben Sie mir kurz, um welches Projekt oder welche Stelle es geht und mit wem ich zusammenarbeiten würde."
   },
   "hero": {
-    "availability": "Offen für eine Vollzeitstelle",
-    "headline": "Softwareentwickler",
-    "intro": "Ich entwickle Webanwendungen und automatisiere wiederkehrende Aufgaben. Zurzeit liegt mein Schwerpunkt auf der Backend-Entwicklung mit C# und .NET.",
+    "availability": "Offen für Stellen in Cybersicherheit und sicheren KI-Systemen",
+    "headline": "Cybersecurity Engineer",
+    "intro": "Ich entwickle sichere KI-Agentensysteme und Full-Stack-Produkte, die wirklich ausgeliefert werden. VP Projects bei Enactus EMSI Casa, ansässig in Casablanca.",
     "primaryCta": "Projekte ansehen",
     "secondaryCta": "Lebenslauf"
   },
@@ -49,7 +49,7 @@
   },
   "journey": {
     "title": "Mein Werdegang",
-    "description": "Von SOLICODE in Tanger zu Teams in Marokko und Deutschland.",
+    "description": "Vom OFPPT Settat zur EMSI Casablanca, Enactus-Leitung und ausgelieferte Produkte.",
     "seeMore": "Mehr anzeigen",
     "previous": "Vorherige Station",
     "next": "Nächste Station",
@@ -58,8 +58,8 @@
     "close": "Schließen",
     "kind": {
       "Education": "Ausbildung",
-      "Role": "Praktikum",
-      "Outlook": "Nächste Stelle"
+      "Role": "Erfahrung",
+      "Outlook": "Nächster Schritt"
     },
     "prevShort": "Zurück",
     "nextShort": "Weiter",
@@ -73,85 +73,64 @@
       "Contract": "Werkvertrag",
       "Internship": "Praktikum",
       "Freelance": "Freiberuflich",
+      "Leadership": "Leitungsfunktion",
       "remote": "remote"
     },
     "education": {
-      "baccalaureate": {
-        "programme": "Baccalauréat in Naturwissenschaften",
-        "period": "Sept. 2023 – Juni 2024",
-        "detail": "Ich schloss die Schule mit den Schwerpunkten Physik und Chemie ab.",
-        "details": []
-      },
-      "solicode-web": {
-        "programme": "Full-Stack-Webentwicklung",
-        "period": "Sept. 2024 – Juli 2025",
-        "detail": "Ich entwickelte Webanwendungen von der Datenbank bis zur Benutzeroberfläche.",
+      "ofppt": {
+        "programme": "Spezialisierter Techniker, Digitale Entwicklung, Web Full Stack",
+        "period": "2022 - 2024",
+        "detail": "Ich habe mich am ISTA Settat zum Full-Stack-Webentwickler ausbilden lassen und komplette Webanwendungen entwickelt, von der Datenbank bis zur Oberfläche.",
         "details": [
-          "Ich modellierte Daten in MySQL und entwickelte PHP-Backends mit PDO.",
-          "Ich erstellte Oberflächen in React und prüfte Änderungen im Team mit Git."
+          "Full-Stack-Webanwendungen mit modernen JavaScript-Frameworks und relationalen Datenbanken entwickelt.",
+          "Im Team mit Git, Code-Reviews und iterativer Auslieferung gearbeitet."
         ],
-        "certificateName": "Abschlusszertifikat: Webentwicklung"
+        "certificateName": "Diplom als spezialisierter Techniker, Web Full Stack"
       },
-      "solicode-mobile": {
-        "programme": "Mobile App-Entwicklung",
-        "period": "Sept. 2025 – Juli 2026",
-        "detail": "Ich entwickelte native Android-Apps in Kotlin mit Jetpack Compose.",
+      "emsi": {
+        "programme": "Computer- und Netzwerktechnik, Cybersicherheit",
+        "period": "2025 - 2028",
+        "detail": "Ingenieurstudent im vierten Jahr an der EMSI Casablanca mit Schwerpunkt Cybersicherheit und Netzwerkinfrastruktur, Abschluss 2028.",
         "details": [
-          "Mit MVVM trennte ich den Zustand der Ansichten von der Oberfläche.",
-          "Ich band REST-APIs an und schrieb Unit- und Integrationstests."
-        ],
-        "certificateName": "Abschlusszertifikat: Mobile- & Full-Stack-Entwicklung"
+          "Studium der Cybersicherheit, Netzwerkinfrastruktur und Systemadministration.",
+          "Parallel zum Studium sichere KI-Agentensysteme entwickeln, mit echten, ausgelieferten Produkten als Nachweis."
+        ]
       }
     },
     "experience": {
-      "logidesk": {
-        "role": "PHP-Entwickler",
-        "period": "Sept. – Okt. 2026",
-        "summary": "Ich arbeitete am Frontend und Backend einer bestehenden PHP-Anwendung.",
+      "enactus": {
+        "role": "Vizepräsident und VP Projects",
+        "period": "Sept. 2026 - heute",
+        "summary": "Ich koordiniere über 80 Mitglieder und 8 Projekte bei Enactus EMSI Casablanca, nationale Viertelfinalisten beim SIF 2026.",
         "achievements": [
-          "Ich behob Fehler im bestehenden PHP-Code.",
-          "Ich passte die Anwendungslogik und die zugehörigen Ansichten gemeinsam an."
+          "Über 80 Mitglieder in 8 aktiven Projekten koordinieren, mit Monitoring, Planung und Teammanagement.",
+          "Nationale Viertelfinalisten beim SIF 2026.",
+          "In der vorherigen Saison VP Finance and Sponsorship, verantwortlich für Budgets und Sponsorensuche."
         ],
         "headings": [
-          "Wartung",
-          "Funktionen"
+          "Koordination",
+          "Wettbewerb",
+          "Finanzen und Sponsoring"
         ]
       },
-      "mooroot": {
-        "role": "Full-Stack-Entwickler",
-        "period": "Juni – Aug. 2026",
-        "summary": "Ich entwickelte ein Werkzeug, das A4-Berichte und PowerPoint-Präsentationen erzeugt.",
+      "hult": {
+        "role": "Hult Prize Ambassador und Teamleiter",
+        "period": "Dez. 2026 - heute",
+        "summary": "Campus-Botschafter des Hult Prize an der EMSI Casablanca und Leiter des Teams hinter Joffer.ma, Gewinner des Starthon am 5. Dez. 2026.",
         "achievements": [
-          "Ich entwickelte wiederverwendbare React-Komponenten mit TypeScript und Tailwind CSS.",
-          "In Laravel setzte ich die Mandantentrennung und rollenbasierte Zugriffsrechte um.",
-          "Ich integrierte die Claude-API und schrieb automatisierte Tests."
+          "Den Starthon am 5. Dez. 2026 mit Joffer.ma gewonnen, einer Plattform für challenge-basiertes Recruiting auf Basis von Arbeitsproben statt Lebensläufen.",
+          "Den Hult Prize auf dem Campus vertreten und studentische Teams beim Aufbau sozialer Ventures betreuen."
         ],
         "headings": [
-          "Berichtseditor",
-          "Zugriffsrechte",
-          "API und Tests"
-        ]
-      },
-      "pragmatic-minds": {
-        "role": "Entwickler für Backend und Automatisierung",
-        "period": "Juli 2025",
-        "summary": "Ich entwickelte mit einem deutschen Team im Homeoffice Go-Dienste und Mattermost-Plugins.",
-        "achievements": [
-          "Moco Bot gleicht Zeiteinträge in MOCO mit genehmigten Abwesenheiten in Personio ab.",
-          "Bei fehlenden Stunden verweist eine private Mattermost-Nachricht auf die betroffenen Tage.",
-          "Ich band Outlook-Kalender über Microsoft Graph und OAuth 2.0 an."
-        ],
-        "headings": [
-          "Zeiterfassung",
-          "Private Erinnerungen",
-          "Kalenderintegration"
+          "Starthon-Sieg",
+          "Botschafter"
         ]
       }
     },
     "outlook": {
       "year": "Als Nächstes",
-      "title": "Softwareentwickler",
-      "detail": "Offen für eine Vollzeitstelle."
+      "title": "Cybersecurity Engineer",
+      "detail": "Offen für Chancen in Cybersicherheit, sicheren KI-Agenten und Full-Stack-Entwicklung."
     },
     "languages": {
       "ar": {
@@ -160,40 +139,35 @@
       },
       "en": {
         "name": "Englisch",
-        "level": "B2/C1 — Verhandlungssicher"
+        "level": "Beruflich"
       },
       "fr": {
         "name": "Französisch",
-        "level": "B1 — Mittelstufe"
-      },
-      "de": {
-        "name": "Deutsch",
-        "level": "B1/B2 — Mittelstufe"
+        "level": "Beruflich"
       }
     }
   },
   "skills": {
-    "desktop": "Desktop",
+    "security": "Sicherheit",
+    "ai": "KI-Agenten",
     "backend": "Backend",
     "frontend": "Frontend",
-    "mobile": "Mobil",
-    "practice": "Softwaretechnik",
-    "hexagonal": "Hexagonale Architektur"
+    "practice": "Softwaretechnik"
   },
   "faq": {
     "title": "Häufige Fragen",
     "items": [
       {
         "question": "Welche Stelle suchen Sie?",
-        "answer": "Ich suche eine Vollzeitstelle, am liebsten in der Backend-Entwicklung mit C# und .NET."
+        "answer": "Stellen in Cybersicherheit, sicheren KI-Agentensystemen oder Full-Stack-Entwicklung, bei denen Sicherheit von Anfang an eingebaut ist und nicht am Ende angeklebt wird."
       },
       {
         "question": "Arbeiten Sie auch remote?",
-        "answer": "Ja. Ich lebe in Tanger und kann sowohl remote als auch vor Ort in Marokko arbeiten."
+        "answer": "Ja. Ich lebe in Casablanca und kann sowohl remote als auch vor Ort in Marokko arbeiten."
       },
       {
         "question": "Übernehmen Sie auch freiberufliche Aufträge?",
-        "answer": "Gelegentlich übernehme ich Aufträge für Websites. Schreiben Sie mir kurz, was Sie brauchen und bis wann. Dann kann ich Ihnen sagen, ob ich Zeit dafür habe."
+        "answer": "Ja, über BghitCode, meine Freelance-Agentur. Schreiben Sie mir kurz, was Sie brauchen und bis wann, dann sage ich Ihnen ehrlich, ob es passt."
       }
     ]
   },
@@ -204,7 +178,7 @@
   },
   "projects": {
     "metaTitle": "Projekte",
-    "metaDescription": "Webanwendungen, Kundenwebsites und C#-Tools von Abdelhay Mallouli mit Screenshots, Quellcode und technischen Entscheidungen.",
+    "metaDescription": "Sichere KI-Agentensysteme, Cybersicherheits-Tools und Full-Stack-Produkte von Sohail Koutari, mit Quellcode und technischen Entscheidungen.",
     "count": "{count, plural, one {# Projekt} other {# Projekte}}",
     "title": "Alle Projekte",
     "back": "Zurück zur Auswahl",
@@ -217,9 +191,9 @@
     "reset": "Filter zurücksetzen",
     "thumbnailPlaceholder": "{title} — Platzhalterbild",
     "web": "Web",
-    "desktop": "Desktop",
-    "mobile": "Mobil",
-    "client": "Kundenprojekte"
+    "desktop": "Tools",
+    "mobile": "KI und Agenten",
+    "client": "Webseiten"
   },
   "caseStudy": {
     "zoomIn": "Vergrößern",
@@ -254,16 +228,16 @@
     "website": "Kundenwebsite",
     "application": "Anwendung",
     "development": "In Entwicklung",
-    "console": "Konsolenanwendung",
+    "console": "Open-Source-Tool",
     "decisions": "Technische Entscheidungen",
     "tradeoff": "Abwägung",
-    "sample": "Konsolenausgabe mit Beispielaufgaben",
+    "sample": "So greift das System ineinander",
     "live": "Online",
-    "flow": "So funktioniert die Anmeldung"
+    "flow": "So funktioniert es"
   },
   "bewerbung": {
-    "metaTitle": "Bewerbung",
-    "metaDescription": "Meine Erfahrung als Softwareentwickler, meine Arbeitsweise und meine Kontaktdaten.",
+    "metaTitle": "Bewerbung als Cybersecurity Engineer",
+    "metaDescription": "Meine Erfahrung als Cybersecurity Engineer, meine Arbeitsweise und meine Kontaktdaten.",
     "back": "Zurück zum Portfolio",
     "downloadResume": "Lebenslauf herunterladen",
     "scheduleCall": "Gespräch vereinbaren",
@@ -272,13 +246,13 @@
     "languages": "Sprachen",
     "close": "Sprechen wir.",
     "availability": "Verfügbar für {modes}. Per E-Mail erreichen Sie mich am schnellsten.",
-    "modes": "eine Festanstellung in der Softwareentwicklung und freiberufliche Projekte",
-    "headline": "Softwareentwickler aus Tanger.",
-    "intro": "Ich suche eine Vollzeitstelle, in der ich Backend-Dienste entwickeln und alltägliche Aufgaben vereinfachen kann. Ich habe mit Teams in Marokko und Deutschland gearbeitet. Zurzeit liegt mein Schwerpunkt auf C# und .NET.",
+    "modes": "Stellen in Cybersicherheit, sicheren KI-Agenten und Full-Stack-Entwicklung sowie freiberufliche Projekte",
+    "headline": "Cybersecurity Engineer aus Casablanca.",
+    "intro": "Ich entwickle sichere KI-Agentensysteme und Full-Stack-Produkte und leite Projekte bei Enactus EMSI Casablanca. Meine Arbeit wird ausgeliefert: Joffer.ma gewann den Starthon im Dezember 2026 und 9atra belegte den ersten Platz im Impact Track an der EMSI.",
     "pitch": [
-      "Ich pflege bestehenden Code und entwickle neue Funktionen im Backend und in der Oberfläche.",
-      "Ich halte Änderungen klein und schreibe Tests für Regeln, die man leicht übersieht.",
-      "Wenn ein Ablauf zu viele Schritte hat, lasse ich ihn mir zuerst von den Menschen zeigen, die ihn täglich nutzen."
+      "Ich setze Leitplanken vor sensible Aktionen: Berechtigungsprüfungen, menschliche Freigabe und Audit-Spuren in jedem Agentensystem, das ich baue.",
+      "Ich teste wie ein Angreifer und baue wie ein Ingenieur, mit OWASP-Anwendungssicherheit über den gesamten Stack.",
+      "Ich leite Teams und programmiere: über 80 Mitglieder und 8 Projekte bei Enactus EMSI Casablanca koordiniert."
     ]
   },
   "about": {
@@ -286,10 +260,10 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "E-Mail",
-    "intro": "Ich bin Abdelhay, Softwareentwickler aus Tanger. Angefangen habe ich mit Webentwicklung. Bald wollte ich wissen, was hinter der Oberfläche passiert.",
+    "intro": "Ich bin Sohail, Cybersecurity Engineer aus Casablanca. Ich entwickle sichere KI-Agenten und die Full-Stack-Produkte um sie herum.",
     "paragraphs": [
-      "Ich entwickle Windows-Anwendungen mit C#, .NET und WPF. Ich trenne die Geschäftslogik von der Oberfläche, damit ich sie unabhängig testen kann.",
-      "Ich lasse mir gerne zeigen, wie jemand eine Aufgabe im Alltag erledigt. Gemeinsam finden wir heraus, welche Schritte sich automatisieren lassen."
+      "Meine Grundlage ist Full-Stack-Entwicklung, ausgebildet am OFPPT und geschärft durch echte Produkte für echte Kunden über BghitCode, meine Freelance-Agentur. Jetzt spezialisiere ich mich an der EMSI Casablanca auf Cybersicherheit, Abschluss 2028.",
+      "Der rote Faden durch alles, was ich baue, ist Vertrauen: Agenten, die fragen, bevor sie handeln, Plattformen, die Arbeitsproben statt Versprechen bewerten, und Systeme, die auch unter Druck prüfbar bleiben."
     ]
   },
   "common": {
@@ -301,15 +275,5 @@
     "description": "Der Link ist möglicherweise veraltet oder die Seite wurde verschoben. Die Projekte sind alle noch da.",
     "home": "Zurück zur Startseite",
     "projects": "Projekte ansehen"
-  },
-  "architecture": {
-    "title": "So greifen die Teile ineinander",
-    "menu": "MainMenu liest Befehle und zeigt Ergebnisse in der Konsole an.",
-    "manager": "TaskManager validiert Aufgaben, sortiert Prioritäten und prüft Fristen.",
-    "contract": "ITaskRepository legt fest, wie Aufgaben geladen, erstellt, geändert und gelöscht werden.",
-    "json": "JsonTaskRepository liest und schreibt die Aufgaben in tasks.json.",
-    "fake": "FakeTaskRepository hält Testdaten im Speicher und lässt die Aufgabendatei unverändert.",
-    "tests": "Tests für überfällige Aufgaben ansehen",
-    "source": "Quelldatei ansehen"
   }
 }

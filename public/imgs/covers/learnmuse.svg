@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101014"/><stop offset="1" stop-color="#1c1c26"/></linearGradient></defs>
+<rect width="960" height="600" fill="url(#g)"/>
+<circle cx="850" cy="70" r="240" fill="#2fbf71" opacity="0.16"/>
+<circle cx="60" cy="560" r="200" fill="#2fbf71" opacity="0.10"/>
+<rect x="60" y="50" width="840" height="500" rx="24" fill="#17171f" stroke="#ffffff" stroke-opacity="0.14"/>
+<circle cx="100" cy="92" r="8" fill="#ff5f57"/><circle cx="130" cy="92" r="8" fill="#febc2e"/><circle cx="160" cy="92" r="8" fill="#28c840"/>
+<rect x="210" y="80" width="300" height="24" rx="12" fill="#ffffff" opacity="0.08"/>
+<text x="100" y="175" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#ffffff">LearnMuse</text>
+<rect x="700" y="135" width="150" height="34" rx="17" fill="#2fbf71"/>
+<text x="775" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#101014">Agents</text>
+<rect x="120" y="210" width="210" height="110" rx="16" fill="#ffffff" opacity="0.08"/><circle cx="160" cy="250" r="16" fill="#2fbf71"/><rect x="190" y="238" width="100" height="14" rx="7" fill="#ffffff" opacity="0.55"/><rect x="145" y="282" width="150" height="11" rx="5" fill="#ffffff" opacity="0.3"/><rect x="370" y="210" width="210" height="110" rx="16" fill="#ffffff" opacity="0.08"/><circle cx="410" cy="250" r="16" fill="#2fbf71"/><rect x="440" y="238" width="100" height="14" rx="7" fill="#ffffff" opacity="0.55"/><rect x="395" y="282" width="150" height="11" rx="5" fill="#ffffff" opacity="0.3"/><rect x="620" y="210" width="210" height="110" rx="16" fill="#ffffff" opacity="0.08"/><circle cx="660" cy="250" r="16" fill="#2fbf71"/><rect x="690" y="238" width="100" height="14" rx="7" fill="#ffffff" opacity="0.55"/><rect x="645" y="282" width="150" height="11" rx="5" fill="#ffffff" opacity="0.3"/><rect x="120" y="430" width="52" height="90" rx="10" fill="#2fbf71" opacity="0.35"/><rect x="210" y="375" width="52" height="145" rx="10" fill="#2fbf71" opacity="0.43999999999999995"/><rect x="300" y="320" width="52" height="200" rx="10" fill="#2fbf71" opacity="0.53"/><rect x="390" y="265" width="52" height="255" rx="10" fill="#2fbf71" opacity="0.62"/><rect x="480" y="430" width="52" height="90" rx="10" fill="#2fbf71" opacity="0.71"/><rect x="570" y="375" width="52" height="145" rx="10" fill="#2fbf71" opacity="0.7999999999999999"/><rect x="660" y="320" width="52" height="200" rx="10" fill="#2fbf71" opacity="0.89"/><rect x="750" y="265" width="52" height="255" rx="10" fill="#2fbf71" opacity="0.98"/>
+</svg>

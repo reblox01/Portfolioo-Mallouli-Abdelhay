@@ -11,7 +11,6 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/atoms/Container";
 import { CaseStudyBlock } from "@/components/organisms/CaseStudy/CaseStudyBlock";
 import { ProjectChallenges } from "@/components/organisms/CaseStudy/ProjectChallenges";
-import { RepositoryDiagram } from "@/components/organisms/CaseStudy/RepositoryDiagram";
 import { ProjectSidebar } from "@/components/organisms/CaseStudy/ProjectSidebar";
 import {
   getLocalizedProjectBySlug,
@@ -141,9 +140,6 @@ export default async function ProjectDetails({
                   ))}
                 </ol>
               </CaseStudyBlock>
-            )}
-            {project.repositoryDiagram && project.links?.source && (
-              <RepositoryDiagram source={project.links.source} />
             )}
             {!!project.challenges?.length && (
               <section>

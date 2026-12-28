@@ -21,12 +21,6 @@ export function CertRow({
 }) {
   const body = (
     <>
-      {cert.issuer === "Udemy" && (
-        <svg viewBox="0 0 32 36" aria-hidden="true" className="mt-0.5 mr-1 size-8 shrink-0 rounded-lg bg-violet-50 p-1.5">
-          <path fill="#a435f0" d="M3 7 16 0l13 7v6L16 6 3 13Z" />
-          <path fill="currentColor" d="M5 14h6v10a5 5 0 0 0 10 0V14h6v10a11 11 0 0 1-22 0Z" />
-        </svg>
-      )}
       <span className="min-w-0 flex-1 sm:pr-3">
         <span className="block text-sm font-medium text-ink">{cert.title}</span>
         <span className="mt-0.5 block text-xs text-muted">{cert.issuer}<span className="sm:hidden"> · {cert.date}</span></span>

@@ -1,54 +1,32 @@
 /**
- * ============================================================
- * SITE CONTENT
- * ============================================================
- * Everything written on the site that isn't a project lives here.
- * Projects have their own schema in `@/data/projects`.
- *
- * Fields are commented with what belongs in them. Replace the prose;
- * the components read from these shapes and need no edits.
+ * Site identity and navigation for Sohail Koutari.
+ * Project content lives in `@/data/projects`, career content in `@/data/career`.
  */
 
-/* ------------------------------------------------------------------ *
- * IDENTITY
- * ------------------------------------------------------------------ */
-
 export const SITE = {
-  name: "Abdelhay Mallouli",
-  /**
-   * Canonical origin, no trailing slash. Drives `metadataBase`, the sitemap
-   * and the structured data — change it here and everything follows.
-   */
-  url: "https://abdelhaymallouli.com",
-  /** Job title as you'd put it on a CV. */
-  role: "Software Developer",
-  /** Primary positioning line. Shown in metadata and the footer. */
-  positioning: "Software Developer · Tangier, Morocco",
+  name: "Sohail Koutari",
+  /** Canonical origin, no trailing slash. Drives metadata, sitemap and JSON-LD. */
+  url: "https://sohailkoutari.com",
+  role: "Cybersecurity Engineer",
+  positioning: "Cybersecurity Engineer · Casablanca, Morocco",
 
-  email: "abdelhay.mallouli@gmail.com",
-  phone: "+212 635 848 683",
-  location: "Tangier, Morocco",
+  email: "sohailkoutari@gmail.com",
+  location: "Casablanca, Morocco",
 
-  github: "https://github.com/abdelhaymallouli",
-  linkedin: "https://www.linkedin.com/in/abdelhaymallouli",
+  github: "https://github.com/reblox01",
+  linkedin: "https://www.linkedin.com/in/sohail-koutari",
 
-  /**
-   * Path from /public. The filename is the one that lands in the reader's
-   * Downloads folder, so it carries the full name rather than being a bare
-   * "resume.pdf" among a dozen others.
-   */
-  resumeHref: "/resume/Resume_Abdelhay_Mallouli.pdf",
-  /** Booking link for the interview CTA (Cal.com, Calendly, etc.). Leave empty to hide the CTA. */
+  resumeHref: "/resume/Sohail-Koutari-CV.pdf",
+  /** Booking link for the interview CTA. Leave empty to hide the CTA. */
   schedulingHref: "",
 
   availability: {
     open: true,
-    /** Engagement types you'll consider. */
-    modes: ["Full-time", "Contract", "Freelance"],
+    modes: ["Cybersecurity", "Secure AI Agents", "Freelance"],
   },
 } as const;
 
-/** Section ids for nav highlighting — must match the DOM, in order. */
+/** Section ids for nav highlighting, must match the DOM, in order. */
 export const SECTION_IDS = [
   "work",
   "about",
@@ -64,11 +42,7 @@ export const NAV_LINKS = [
   { label: "Skills", href: "/#skills", id: "skills" },
 ] as const;
 
-/* ------------------------------------------------------------------ *
- * HERO
- * ------------------------------------------------------------------ */
-
 export const HERO = {
   primaryCta: { label: "View projects", href: "/projects" },
-  secondaryCta: { label: "Download résumé", href: SITE.resumeHref },
+  secondaryCta: { label: "Download CV", href: SITE.resumeHref },
 } as const;

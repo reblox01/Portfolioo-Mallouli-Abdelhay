@@ -10,9 +10,9 @@ export async function SkillRow({ group }: { group: SkillGroup }) {
       <ul className="grid grid-cols-2 items-center gap-x-3 gap-y-3 text-meta leading-6 min-[480px]:grid-cols-3 lg:flex lg:flex-wrap lg:gap-x-7">
         {group.items.map(key => {
           const skill = SKILLS[key];
-          const label = key === "hexagonal" ? t("hexagonal") : skill.label;
+          const label = skill.label;
           return (
-            <li key={key} className={key === "hexagonal" ? "col-span-full flex" : "flex"}>
+            <li key={key} className="flex">
               <Technology label={label} tech={skill} />
             </li>
           );

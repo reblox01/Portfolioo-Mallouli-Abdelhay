@@ -20,8 +20,8 @@ const LABELS: Record<Locale, string> = {
  * added, this should become a menu.
  *
  * `usePathname` from `@/i18n/navigation` returns the path *without* the locale
- * prefix but *with* dynamic segments already resolved — so `/de/projects/venuvibe`
- * comes back as `/projects/venuvibe`. Handing that straight to the locale-aware
+ * prefix but *with* dynamic segments already resolved — so `/de/projects/joffer`
+ * comes back as `/projects/joffer`. Handing that straight to the locale-aware
  * `Link` keeps the reader on the page they were on rather than sending them
  * home. This works because no route slug is localised; if one ever is, this
  * needs the `pathnames` config and the `{pathname, params}` href form.

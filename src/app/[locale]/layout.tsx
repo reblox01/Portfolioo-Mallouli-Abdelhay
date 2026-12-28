@@ -43,22 +43,21 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
 
-  const title = `${SITE.name} — ${t("role")}`;
+  const title = `${SITE.name} - ${t("role")}`;
   const description = t("description");
 
   const keywords = [
-    t("role"), "Abdelhay Mallouli", "Tangier", "C#", ".NET", "WPF",
-    "Laravel", "Symfony", "PHP", "React", "Vue", "TypeScript", "Go", "Kotlin",
+    t("role"), "Sohail Koutari", "Casablanca", "Cybersecurity", "OWASP",
+    "AI Agents", "MCP", "RAG", "React", "Next.js", "TypeScript", "Python",
   ];
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
 
   return {
     metadataBase: new URL(siteUrl),
-    verification: { google: "Z2cq9N35GlRPbUNivl9knYLnW9pKGf8oDrXBfn0K-MQ" },
     title: {
       default: title,
-      template: `%s — ${SITE.name}`,
+      template: `%s - ${SITE.name}`,
     },
     description,
     keywords,
@@ -123,23 +122,21 @@ function buildStructuredData({
       description,
       email: `mailto:${SITE.email}`,
       url: SITE.url,
-      telephone: SITE.phone,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Tangier",
+        addressLocality: "Casablanca",
         addressCountry: "Morocco",
       },
       sameAs: [SITE.github, SITE.linkedin],
       knowsAbout: [
-        "Software Development", "C#", ".NET", "WPF", "SOLID", "TDD", "DDD",
-        "Test-Driven Development", "Domain-Driven Design", "Hexagonal Architecture", "Symfony",
+        "Cybersecurity", "Application Security", "OWASP", "Pentesting",
+        "Secure AI Agent Systems", "MCP Connectors", "RAG",
         "Full Stack Web Development",
         "React.js",
         "Next.js",
-        "Laravel",
-        "Go",
+        "Node.js",
+        "Python",
         "TypeScript",
-        "API Architecture",
       ],
       knowsLanguage: LANGUAGES.map((language) => language.name),
     },
@@ -148,7 +145,7 @@ function buildStructuredData({
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       url: SITE.url,
-      name: `${SITE.name} — ${role}`,
+      name: `${SITE.name} - ${role}`,
       publisher: {
         "@id": `${SITE.url}/#person`,
       },
@@ -193,7 +190,7 @@ export default async function RootLayout({
 
   const t = await getTranslations({ locale, namespace: "nav" });
   const tMeta = await getTranslations({ locale, namespace: "meta" });
-  const { nav, common, career, journey, certifications, projects, caseStudy, architecture } = await getMessages();
+  const { nav, common, career, journey, certifications, projects, caseStudy } = await getMessages();
   const structuredData = buildStructuredData({
     role: tMeta("role"),
     description: tMeta("description"),
@@ -228,7 +225,7 @@ export default async function RootLayout({
           {t("skipToContent")}
         </a>
 
-        <NextIntlClientProvider messages={{ nav, common, career, journey, certifications, projects, caseStudy, architecture }}>
+        <NextIntlClientProvider messages={{ nav, common, career, journey, certifications, projects, caseStudy }}>
           <SmoothScroll />
           {children}
         </NextIntlClientProvider>

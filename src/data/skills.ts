@@ -1,39 +1,35 @@
 import {
-  Blocks, Boxes, Cable, FileCode, Hexagon, Layers, ListFilter,
-  RefreshCw, ShieldCheck, TestTubes,
+  Bot, Cable, FileSearch, GitBranch, Plug, RefreshCw, Search,
+  ShieldCheck, TestTubes, Workflow,
 } from "lucide-react";
-import { SiJetpackcompose, SiSymfony } from "@/lib/icons";
 import { TECH, type TechMeta } from "@/lib/tech-icons";
 
-// Keep skill-only marks out of the client-side project and Journey bundles.
+// Skill-only marks stay out of the client-side project and Journey bundles.
 export const SKILLS = {
   ...TECH,
-  symfony: { label: "Symfony", Icon: SiSymfony, brand: "#000000" },
-  compose: { label: "Jetpack Compose", Icon: SiJetpackcompose, brand: "#4285f4" },
-  linq: { label: "LINQ", Icon: ListFilter, brand: "#512bd4" },
+  owasp: { label: "OWASP", Icon: ShieldCheck, brand: "#176e62" },
+  appsec: { label: "Application Security", Icon: FileSearch, brand: "#b3261e" },
+  pentest: { label: "Pentesting", Icon: Search, brand: "#734cb3" },
+  guardrails: { label: "Agent Guardrails", Icon: ShieldCheck, brand: "#1467a1" },
+  mcp: { label: "MCP Connectors", Icon: Plug, brand: "#087f8c" },
+  rag: { label: "RAG and Vector Search", Icon: Search, brand: "#734cb3" },
+  agents: { label: "AI Agents", Icon: Bot, brand: "#1467a1" },
+  orchestration: { label: "Multi-Agent Orchestration", Icon: Workflow, brand: "#176e62" },
   rest: { label: "REST APIs", Icon: Cable, brand: "#087f8c" },
-  mvvm: { label: "MVVM", Icon: Layers, brand: "#7045ac" },
-  cleanCode: { label: "Clean Code", Icon: FileCode, brand: "#087f8c" },
-  solid: { label: "SOLID", Icon: ShieldCheck, brand: "#176e62" },
-  patterns: { label: "Design Patterns", Icon: Blocks, brand: "#734cb3" },
-  xunit: { label: "xUnit", Icon: TestTubes, brand: "#512bd4" },
-  tdd: { label: "TDD", Icon: RefreshCw, brand: "#176e62" },
-  ddd: { label: "DDD", Icon: Boxes, brand: "#1467a1" },
-  hexagonal: { label: "Hexagonal Architecture", Icon: Hexagon, brand: "#734cb3" },
+  testing: { label: "Testing and Evals", Icon: TestTubes, brand: "#512bd4" },
+  cicd: { label: "CI/CD", Icon: RefreshCw, brand: "#2088ff" },
+  git: { label: "Git and GitHub", Icon: GitBranch, brand: "#f05032" },
 } satisfies Record<string, TechMeta>;
 
 export interface SkillGroup {
-  id: "desktop" | "backend" | "frontend" | "mobile" | "practice";
+  id: "security" | "ai" | "backend" | "frontend" | "practice";
   items: (keyof typeof SKILLS)[];
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  { id: "desktop", items: ["csharp", "dotnet", "wpf", "linq"] },
-  { id: "backend", items: ["php", "laravel", "symfony", "go", "mysql", "rest"] },
-  { id: "frontend", items: ["react", "nextjs", "vue", "typescript"] },
-  { id: "mobile", items: ["kotlin", "compose", "mvvm"] },
-  {
-    id: "practice",
-    items: ["cleanCode", "solid", "patterns", "xunit", "tdd", "ddd", "hexagonal"],
-  },
+  { id: "security", items: ["owasp", "appsec", "pentest", "guardrails"] },
+  { id: "ai", items: ["agents", "mcp", "rag", "orchestration"] },
+  { id: "backend", items: ["nodejs", "python", "java", "postgresql", "rest"] },
+  { id: "frontend", items: ["typescript", "react", "nextjs", "tailwind"] },
+  { id: "practice", items: ["git", "githubactions", "cicd", "testing"] },
 ];

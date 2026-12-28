@@ -20,8 +20,8 @@ function matches(project: ArchiveProject, filter: Filter) {
     case "client": return project.categories.includes("Website");
     case "web": return project.categories.some(category =>
       ["Website", "Full Stack", "Frontend", "Backend"].includes(category));
-    case "desktop": return project.categories.includes("Desktop");
-    case "mobile": return project.categories.includes("Mobile");
+    case "desktop": return project.categories.some(category => ["Open Source", "Backend"].includes(category));
+    case "mobile": return project.categories.includes("AI & LLM");
   }
 }
 
@@ -41,7 +41,7 @@ function update(filter: Filter, query: string) {
  * Filterable, searchable archive.
  *
  * Filtering runs client-side over an in-memory array — instant at this scale.
- * Search covers title, tagline, stack labels and categories, so "laravel"
+ * Search covers title, tagline, stack labels and categories, so "python"
  * matches projects even when the word never appears in the prose.
  */
 export function ProjectGrid({ projects }: { projects: ArchiveProject[] }) {
