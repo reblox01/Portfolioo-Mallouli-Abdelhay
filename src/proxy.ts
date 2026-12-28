@@ -6,7 +6,7 @@ import { routing } from "@/i18n/routing";
 /**
  * Locale negotiation plus Clerk auth context.
  *
- * English is un-prefixed at `/`, German lives under `/de`. The dashboard
+ * English is un-prefixed at `/`, French lives under `/fr`. The dashboard
  * and sign-in routes are locale-free and must not be rewritten.
  * Clerk middleware only runs when its keys are configured, so the public
  * site works with zero env vars.

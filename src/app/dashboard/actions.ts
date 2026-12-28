@@ -23,11 +23,11 @@ function delegate(model: string): ModelDelegate {
 }
 
 function revalidatePublic() {
-  for (const path of ["/", "/de", "/projects", "/de/projects", "/bewerbung", "/de/bewerbung"]) {
+  for (const path of ["/", "/fr", "/projects", "/fr/projects", "/candidature", "/fr/candidature"]) {
     revalidatePath(path);
   }
   revalidatePath("/projects/[slug]", "page");
-  revalidatePath("/de/projects/[slug]", "page");
+  revalidatePath("/fr/projects/[slug]", "page");
   revalidatePath("/dashboard", "layout");
 }
 
@@ -60,12 +60,12 @@ function parseFields(fields: readonly AdminField[], form: FormData) {
 
 /** Columns that are non-nullable strings with defaults in the schema. */
 const STRING_DEFAULTS: Record<string, string> = {
-  taglineDe: "", summaryDe: "", roleEn: "", roleDe: "", year: "2026",
-  status: "Live", coverAltEn: "", coverAltDe: "", accent: "#00d4ff",
+  taglineFr: "", summaryFr: "", roleEn: "", roleFr: "", year: "2026",
+  status: "Live", coverAltEn: "", coverAltFr: "", accent: "#00d4ff",
   employmentType: "Leadership", location: "Casablanca, Morocco",
-  periodDe: "", programmeDe: "", detailDe: "", group: "practice",
+  periodFr: "", programmeFr: "", detailFr: "", group: "practice",
   resumeHref: "/resume/Sohail-Koutari-CV.pdf",
-  availabilityEn: "", availabilityDe: "",
+  availabilityEn: "", availabilityFr: "",
 };
 
 function fillDefaults(data: Record<string, unknown>) {

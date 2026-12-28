@@ -32,7 +32,7 @@ const plexMono = IBM_Plex_Mono({
 /** OG `locale` wants a full language_TERRITORY tag, not a bare code. */
 const OG_LOCALE: Record<string, string> = {
   en: "en_US",
-  de: "de_DE",
+  fr: "fr_MA",
 };
 
 export async function generateMetadata({
@@ -149,7 +149,7 @@ function buildStructuredData({
       publisher: {
         "@id": `${SITE.url}/#person`,
       },
-      inLanguage: ["en", "de"],
+      inLanguage: ["en", "fr"],
     },
   ];
 }

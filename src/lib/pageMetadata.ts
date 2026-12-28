@@ -14,7 +14,7 @@ export function pageMetadata(path: string, locale: string, title: string, descri
       description,
       url: localisedPath(path, locale),
       siteName: SITE.name,
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: locale === "fr" ? "fr_MA" : "en_US",
       type: "website",
       images,
     },

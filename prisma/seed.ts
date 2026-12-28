@@ -1,12 +1,12 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PROJECTS } from "../src/data/projects";
-import { PROJECTS_DE } from "../src/data/projects-de";
+import { PROJECTS_FR } from "../src/data/projects-fr";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "../src/data/career";
 import { SKILL_GROUPS, SKILLS } from "../src/data/skills";
 import { SITE } from "../src/data/content";
 import en from "../src/messages/en.json";
-import de from "../src/messages/de.json";
+import fr from "../src/messages/fr.json";
 
 /**
  * Seeds Sohail's real content into a fresh database.
@@ -23,34 +23,34 @@ const prisma = new PrismaClient({
 async function main() {
   if ((await prisma.project.count()) === 0) {
     for (const [index, project] of PROJECTS.entries()) {
-      const tr = PROJECTS_DE[project.slug];
+      const tr = PROJECTS_FR[project.slug];
       await prisma.project.create({
         data: {
           slug: project.slug,
           title: project.title,
           taglineEn: project.tagline,
-          taglineDe: tr?.tagline ?? "",
+          taglineFr: tr?.tagline ?? "",
           summaryEn: project.summary,
-          summaryDe: tr?.summary ?? "",
+          summaryFr: tr?.summary ?? "",
           roleEn: project.role,
-          roleDe: tr?.role ?? "",
+          roleFr: tr?.role ?? "",
           year: project.year,
           status: project.status ?? "Live",
           categories: project.categories,
           stack: project.stack,
           stackExtras: project.stackExtras ?? [],
           highlightsEn: project.highlights ?? [],
-          highlightsDe: tr?.highlights ?? [],
+          highlightsFr: tr?.highlights ?? [],
           problemEn: project.problem ?? null,
-          problemDe: tr?.problem ?? null,
+          problemFr: tr?.problem ?? null,
           solutionEn: project.solution ?? null,
-          solutionDe: tr?.solution ?? null,
+          solutionFr: tr?.solution ?? null,
           coverSrc: project.cover?.src ?? null,
           coverAltEn: project.cover?.alt ?? "",
-          coverAltDe: tr?.coverAlt ?? "",
+          coverAltFr: tr?.coverAlt ?? "",
           accent: project.poster?.accent ?? "#00d4ff",
           headlineEn: project.poster?.headline ?? [],
-          headlineDe: tr?.headline ?? [],
+          headlineFr: tr?.headline ?? [],
           liveUrl: project.links?.live ?? null,
           sourceUrl: project.links?.source ?? null,
           displayUrl: project.url ?? null,
@@ -67,15 +67,15 @@ async function main() {
   if ((await prisma.education.count()) === 0) {
     for (const [index, entry] of EDUCATION.entries()) {
       const copyEn = en.career.education[entry.id];
-      const copyDe = de.career.education[entry.id];
+      const copyFr = fr.career.education[entry.id];
       await prisma.education.create({
         data: {
           key: entry.id, school: entry.school, location: entry.location,
           startDate: new Date(entry.startDate), endDate: new Date(entry.endDate),
-          programmeEn: copyEn.programme, programmeDe: copyDe.programme,
-          periodEn: copyEn.period, periodDe: copyDe.period,
-          detailEn: copyEn.detail, detailDe: copyDe.detail,
-          detailsEn: copyEn.details, detailsDe: copyDe.details,
+          programmeEn: copyEn.programme, programmeFr: copyFr.programme,
+          periodEn: copyEn.period, periodFr: copyFr.period,
+          detailEn: copyEn.detail, detailFr: copyFr.detail,
+          detailsEn: copyEn.details, detailsFr: copyFr.details,
           tech: entry.tech ?? [], published: true, sortOrder: index,
         },
       });
@@ -86,18 +86,18 @@ async function main() {
   if ((await prisma.experience.count()) === 0) {
     for (const [index, entry] of EXPERIENCE.entries()) {
       const copyEn = en.career.experience[entry.id];
-      const copyDe = de.career.experience[entry.id];
+      const copyFr = fr.career.experience[entry.id];
       await prisma.experience.create({
         data: {
           key: entry.id, company: entry.company,
           employmentType: entry.employmentType, location: entry.location,
           startDate: new Date(entry.startDate),
           endDate: entry.endDate ? new Date(entry.endDate) : null,
-          roleEn: copyEn.role, roleDe: copyDe.role,
-          periodEn: copyEn.period, periodDe: copyDe.period,
-          summaryEn: copyEn.summary, summaryDe: copyDe.summary,
-          achievementsEn: copyEn.achievements, achievementsDe: copyDe.achievements,
-          headingsEn: copyEn.headings, headingsDe: copyDe.headings,
+          roleEn: copyEn.role, roleFr: copyFr.role,
+          periodEn: copyEn.period, periodFr: copyFr.period,
+          summaryEn: copyEn.summary, summaryFr: copyFr.summary,
+          achievementsEn: copyEn.achievements, achievementsFr: copyFr.achievements,
+          headingsEn: copyEn.headings, headingsFr: copyFr.headings,
           published: true, sortOrder: index,
         },
       });
@@ -140,8 +140,8 @@ async function main() {
   if ((await prisma.admin.count()) === 0) {
     await prisma.admin.create({
       data: {
-        name: SITE.name, roleEn: en.meta.role, roleDe: de.meta.role,
-        bioEn: en.about.intro, bioDe: de.about.intro, location: SITE.location,
+        name: SITE.name, roleEn: en.meta.role, roleFr: fr.meta.role,
+        bioEn: en.about.intro, bioFr: fr.about.intro, location: SITE.location,
         avatarUrl: "https://github.com/reblox01.png",
       },
     });
@@ -150,7 +150,7 @@ async function main() {
     await prisma.siteSettings.create({
       data: {
         siteName: SITE.name, siteUrl: SITE.url,
-        availabilityEn: en.hero.availability, availabilityDe: de.hero.availability,
+        availabilityEn: en.hero.availability, availabilityFr: fr.hero.availability,
       },
     });
   }
@@ -159,14 +159,14 @@ async function main() {
       data: [
         {
           path: "/", titleEn: `${SITE.name} - ${en.meta.role}`,
-          titleDe: `${SITE.name} - ${de.meta.role}`,
-          descriptionEn: en.meta.description, descriptionDe: de.meta.description,
+          titleFr: `${SITE.name} - ${fr.meta.role}`,
+          descriptionEn: en.meta.description, descriptionFr: fr.meta.description,
         },
         {
           path: "/projects", titleEn: en.projects.metaTitle,
-          titleDe: de.projects.metaTitle,
+          titleFr: fr.projects.metaTitle,
           descriptionEn: en.projects.metaDescription,
-          descriptionDe: de.projects.metaDescription,
+          descriptionFr: fr.projects.metaDescription,
         },
       ],
     });

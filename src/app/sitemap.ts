@@ -9,7 +9,7 @@ import { VISIBLE_PROJECTS } from "@/data/projects";
  * a slug or a locale changed.
  *
  * Each entry carries `alternates.languages` so search engines treat the
- * English and German URLs as translations of one page rather than as duplicate
+ * English and French URLs as translations of one page rather than as duplicate
  * content competing with each other.
  */
 export default function sitemap(): MetadataRoute.Sitemap {

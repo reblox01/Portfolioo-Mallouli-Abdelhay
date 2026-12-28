@@ -1,7 +1,7 @@
 // Sohail Koutari portfolio database.
 // Mirrors the core models of his current portfolio admin (Project,
 // Certification, Experience, Education, Techstack, Contact, Admin,
-// SiteSettings, PageSEO) with bilingual EN/DE fields for this site.
+// SiteSettings, PageSEO) with bilingual EN/FR fields for this site.
 // Target database: Neon project sohail-portfolio-v2, database sohail_portfolio.
 
 generator client {
@@ -17,28 +17,28 @@ model Project {
   slug         String   @unique
   title        String
   taglineEn    String
-  taglineDe    String   @default("")
+  taglineFr    String   @default("")
   summaryEn    String
-  summaryDe    String   @default("")
+  summaryFr    String   @default("")
   roleEn       String   @default("")
-  roleDe       String   @default("")
+  roleFr       String   @default("")
   year         String   @default("2026")
   status       String   @default("Live")
   categories   String[] @default([])
   stack        String[] @default([])
   stackExtras  String[] @default([])
   highlightsEn String[] @default([])
-  highlightsDe String[] @default([])
+  highlightsFr String[] @default([])
   problemEn    String?
-  problemDe    String?
+  problemFr    String?
   solutionEn   String?
-  solutionDe   String?
+  solutionFr   String?
   coverSrc     String?
   coverAltEn   String   @default("")
-  coverAltDe   String   @default("")
+  coverAltFr   String   @default("")
   accent       String   @default("#00d4ff")
   headlineEn   String[] @default([])
-  headlineDe   String[] @default([])
+  headlineFr   String[] @default([])
   liveUrl      String?
   sourceUrl    String?
   displayUrl   String?
@@ -59,15 +59,15 @@ model Experience {
   startDate      DateTime
   endDate        DateTime?
   roleEn         String
-  roleDe         String   @default("")
+  roleFr         String   @default("")
   periodEn       String
-  periodDe       String   @default("")
+  periodFr       String   @default("")
   summaryEn      String
-  summaryDe      String   @default("")
+  summaryFr      String   @default("")
   achievementsEn String[] @default([])
-  achievementsDe String[] @default([])
+  achievementsFr String[] @default([])
   headingsEn     String[] @default([])
-  headingsDe     String[] @default([])
+  headingsFr     String[] @default([])
   published      Boolean  @default(true)
   sortOrder      Int      @default(0)
   createdAt      DateTime @default(now())
@@ -82,13 +82,13 @@ model Education {
   startDate    DateTime
   endDate      DateTime
   programmeEn  String
-  programmeDe  String   @default("")
+  programmeFr  String   @default("")
   periodEn     String
-  periodDe     String   @default("")
+  periodFr     String   @default("")
   detailEn     String
-  detailDe     String   @default("")
+  detailFr     String   @default("")
   detailsEn    String[] @default([])
-  detailsDe    String[] @default([])
+  detailsFr    String[] @default([])
   tech         String[] @default([])
   published    Boolean  @default(true)
   sortOrder    Int      @default(0)
@@ -142,9 +142,9 @@ model Admin {
   id        String   @id @default(cuid())
   name      String
   roleEn    String
-  roleDe    String   @default("")
+  roleFr    String   @default("")
   bioEn     String
-  bioDe     String   @default("")
+  bioFr     String   @default("")
   location  String
   avatarUrl String?
   updatedAt DateTime @updatedAt
@@ -155,7 +155,7 @@ model SiteSettings {
   siteName     String
   siteUrl      String
   availabilityEn String @default("")
-  availabilityDe String @default("")
+  availabilityFr String @default("")
   updatedAt    DateTime @updatedAt
 }
 
@@ -163,9 +163,9 @@ model PageSEO {
   id            String   @id @default(cuid())
   path          String   @unique
   titleEn       String
-  titleDe       String   @default("")
+  titleFr       String   @default("")
   descriptionEn String
-  descriptionDe String   @default("")
+  descriptionFr String   @default("")
   updatedAt     DateTime @updatedAt
 }
 

@@ -15,7 +15,7 @@ import { SITE } from "@/data/content";
  * 1200×630 is the format every platform crops from; going smaller gets
  * upscaled and going larger is discarded.
  *
- * Generated per locale, so a German share shows the German role line.
+ * Generated per locale, so a French share shows the French role line.
  *
  * As with the icons, this runs through Satori rather than the DOM: no
  * stylesheet, no custom properties, no Tailwind. Colours come from the shared

@@ -1,0 +1,285 @@
+{
+  "about": {
+    "email": "Email",
+    "github": "GitHub",
+    "heading": "À propos",
+    "intro": "Je suis Sohail, ingénieur en cybersécurité à Casablanca. Je conçois des agents IA sécurisés et les produits full-stack qui les entourent.",
+    "linkedin": "LinkedIn",
+    "paragraphs": [
+      "Ma base est le développement full-stack, appris à l'OFPPT et renforcé par des produits réels livrés à de vrais clients via BghitCode, mon agence freelance. Je me spécialise aujourd'hui en cybersécurité à l'EMSI Casablanca, diplômé en 2028.",
+      "Le fil conducteur de tout ce que je construis, c'est la confiance : des agents qui demandent avant d'agir, des plateformes qui jugent la preuve par le travail plutôt que les promesses, et des systèmes qui restent auditables sous pression."
+    ]
+  },
+  "candidature": {
+    "availability": "Disponible pour {modes}. L'email reste le moyen le plus rapide de me joindre.",
+    "back": "Retour au portfolio",
+    "close": "Discutons-en.",
+    "downloadResume": "Télécharger le CV",
+    "experience": "Expérience",
+    "headline": "Ingénieur en cybersécurité basé à Casablanca.",
+    "intro": "Je conçois des systèmes d'agents IA sécurisés et des produits full-stack, et je pilote des projets chez Enactus EMSI Casablanca. Mon travail aboutit : Joffer.ma a remporté le Starthon de décembre 2026 et 9atra a pris la première place de l'Impact Track à l'EMSI.",
+    "languages": "Langues",
+    "metaDescription": "Mon expérience d'ingénieur en cybersécurité, ma manière de travailler et comment me joindre.",
+    "metaTitle": "Candidature, ingénieur en cybersécurité",
+    "modes": "des postes en cybersécurité, en agents IA sécurisés et en développement full-stack, ainsi que des projets freelance",
+    "pitch": [
+      "Je place des garde-fous avant toute action sensible : vérification d'autorisation, validation humaine et traçabilité dans chaque système d'agent que je construis.",
+      "Je teste comme un attaquant et je construis comme un ingénieur, avec la sécurité applicative OWASP sur toute la stack.",
+      "Je dirige aussi des équipes : plus de 80 membres et 8 projets coordonnés chez Enactus EMSI Casablanca."
+    ],
+    "scheduleCall": "Planifier un appel",
+    "whatIBring": "Ma manière de travailler"
+  },
+  "career": {
+    "education": {
+      "emsi": {
+        "detail": "Étudiant ingénieur en quatrième année à l'EMSI Casablanca, spécialisé en cybersécurité et infrastructures réseau, diplômé en 2028.",
+        "details": [
+          "Cours de cybersécurité, d'infrastructures réseau et d'administration systèmes.",
+          "Conception de systèmes d'agents IA sécurisés en parallèle du diplôme, avec des produits réels livrés comme preuves."
+        ],
+        "period": "2025 - 2028",
+        "programme": "Ingénierie Informatique et Réseaux, Cybersécurité"
+      },
+      "ofppt": {
+        "certificateName": "Diplôme de Technicien Spécialisé, Web Full Stack",
+        "detail": "Je me suis formé au développement web full-stack à l'ISTA de Settat et j'y ai livré des applications web complètes, de la base de données à l'interface.",
+        "details": [
+          "Applications web full-stack construites avec des frameworks JavaScript modernes et des bases de données relationnelles.",
+          "Travail en équipe avec Git, revue de code et livraison itérative."
+        ],
+        "period": "2022 - 2024",
+        "programme": "Technicien Spécialisé, Développement Digital, Web Full Stack"
+      }
+    },
+    "employmentType": {
+      "Contract": "Contrat",
+      "Freelance": "Freelance",
+      "Full-time": "Temps plein",
+      "Internship": "Stage",
+      "Leadership": "Leadership",
+      "remote": "à distance"
+    },
+    "experience": {
+      "enactus": {
+        "achievements": [
+          "Coordination de plus de 80 membres sur 8 projets actifs, avec suivi, planification et gestion d'équipe.",
+          "Quart de finalistes nationaux au SIF 2026.",
+          "VP Finance et Sponsoring la saison précédente, en charge des budgets et de la recherche de sponsors."
+        ],
+        "headings": [
+          "Coordination",
+          "Compétition",
+          "Finance et sponsoring"
+        ],
+        "period": "Sept. 2026 - Aujourd'hui",
+        "role": "Vice-Président et VP Projets",
+        "summary": "Je coordonne plus de 80 membres et 8 projets chez Enactus EMSI Casablanca, quart de finalistes nationaux au SIF 2026."
+      },
+      "hult": {
+        "achievements": [
+          "Victoire au Starthon du 5 décembre 2026 avec Joffer.ma, une plateforme de recrutement par challenges, fondée sur la preuve par le travail et non sur les CV.",
+          "Représentation du Hult Prize sur le campus et accompagnement d'équipes étudiantes qui construisent des projets à impact social."
+        ],
+        "headings": [
+          "Victoire au Starthon",
+          "Ambassadeur"
+        ],
+        "period": "Déc. 2026 - Aujourd'hui",
+        "role": "Ambassadeur Hult Prize et chef d'équipe",
+        "summary": "Ambassadeur du Hult Prize sur le campus de l'EMSI Casablanca et chef de l'équipe derrière Joffer.ma, vainqueur du Starthon du 5 décembre 2026."
+      }
+    },
+    "languages": {
+      "ar": {
+        "level": "Langue maternelle",
+        "name": "Arabe"
+      },
+      "en": {
+        "level": "Professionnel",
+        "name": "Anglais"
+      },
+      "fr": {
+        "level": "Professionnel",
+        "name": "Français"
+      }
+    },
+    "outlook": {
+      "detail": "Ouvert aux opportunités en cybersécurité, en agents IA sécurisés et en développement full-stack.",
+      "title": "Ingénieur en cybersécurité",
+      "year": "Ensuite"
+    }
+  },
+  "caseStudy": {
+    "allProjects": "Tous les projets",
+    "application": "Application",
+    "close": "Fermer l'aperçu",
+    "console": "Outil open source",
+    "decisions": "Décisions d'ingénierie",
+    "development": "En développement",
+    "facts": {
+      "duration": "Durée",
+      "role": "Rôle",
+      "status": "Statut",
+      "team": "Équipe",
+      "year": "Année"
+    },
+    "features": "Réalisation",
+    "flow": "Comment ça fonctionne",
+    "links": "Liens",
+    "live": "En ligne",
+    "liveSite": "Site en ligne",
+    "moreScreens": "Plus de captures",
+    "myRole": "Mon rôle",
+    "next": "Capture suivante",
+    "nextProject": "Projet suivant",
+    "notFound": "Projet introuvable",
+    "openScreen": "Ouvrir la capture complète de {title} dans un nouvel onglet",
+    "overview": "À propos du projet",
+    "preview": "Aperçu des captures de {title}",
+    "previous": "Capture précédente",
+    "previousProject": "Projet précédent",
+    "sample": "Comment le système s'assemble",
+    "screenshots": "Captures d'écran",
+    "signIn": "Écran de connexion de {title}",
+    "sourceCode": "Voir sur GitHub",
+    "stack": "Stack technique",
+    "tradeoff": "Compromis",
+    "visitSite": "Visiter le site",
+    "website": "Site client",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Ajuster à la fenêtre"
+  },
+  "certifications": {
+    "close": "Fermer",
+    "subtitle": "Ouvrez un certificat pour voir le détail.",
+    "title": "Certifications",
+    "viewAll": "Voir les {count} certificats"
+  },
+  "common": {
+    "emailCopied": "Email copié dans le presse-papiers"
+  },
+  "evidence": {
+    "languages": "Langues",
+    "title": "Compétences"
+  },
+  "faq": {
+    "items": [
+      {
+        "answer": "Des postes en cybersécurité, en systèmes d'agents IA sécurisés ou en développement full-stack, où la sécurité est intégrée dès le départ et non ajoutée à la fin.",
+        "question": "Quel type de poste recherchez-vous ?"
+      },
+      {
+        "answer": "Oui. Je suis basé à Casablanca et ouvert aux équipes à distance comme au travail sur site au Maroc.",
+        "question": "Êtes-vous ouvert au travail à distance ?"
+      },
+      {
+        "answer": "Oui, via BghitCode, mon agence freelance. Envoyez-moi un brief court et votre délai, et je vous dirai honnêtement si le projet est faisable.",
+        "question": "Acceptez-vous des missions freelance ?"
+      }
+    ],
+    "title": "Questions fréquentes"
+  },
+  "footer": {
+    "allProjects": "Tous les projets",
+    "contactBody": "Vous construisez un produit sécurisé, ou vous recrutez ? Écrivez-moi quelques mots sur le projet ou le poste, et sur l'équipe avec laquelle je travaillerais.",
+    "contactHeading": "Contact",
+    "evidence": "Compétences",
+    "faq": "FAQ",
+    "formEmail": "Votre email",
+    "formError": "Envoi impossible. Écrivez-moi directement par email.",
+    "formMessage": "Parlez-moi du projet ou du poste",
+    "formName": "Votre nom",
+    "formSend": "Envoyer le message",
+    "formSent": "Message envoyé. Je vous répondrai par email.",
+    "getInTouch": "Me contacter",
+    "label": "Pied de page",
+    "resume": "CV"
+  },
+  "hero": {
+    "availability": "Ouvert aux postes en cybersécurité et en IA sécurisée",
+    "headline": "Ingénieur en cybersécurité",
+    "intro": "Je conçois des systèmes d'agents IA sécurisés et des produits full-stack qui arrivent jusqu'en production. VP Projets chez Enactus EMSI Casa, basé à Casablanca.",
+    "primaryCta": "Voir les projets",
+    "secondaryCta": "Télécharger le CV"
+  },
+  "journey": {
+    "close": "Fermer",
+    "description": "De l'OFPPT de Settat à l'EMSI Casablanca, entre leadership chez Enactus et produits livrés.",
+    "kind": {
+      "Education": "Formation",
+      "Outlook": "Prochaine étape",
+      "Role": "Expérience"
+    },
+    "next": "Étape suivante",
+    "nextShort": "Suivant",
+    "prevShort": "Précédent",
+    "previous": "Étape précédente",
+    "remote": "À distance",
+    "seeMore": "Voir plus",
+    "skills": "Compétences",
+    "source": "Voir le code sur GitHub",
+    "stack": "Stack",
+    "title": "Mon parcours",
+    "work": "Ce sur quoi j'ai travaillé"
+  },
+  "meta": {
+    "description": "Sohail Koutari est ingénieur en cybersécurité à Casablanca, au Maroc. Il conçoit des systèmes d'agents IA sécurisés et des produits full-stack.",
+    "role": "Ingénieur en cybersécurité"
+  },
+  "nav": {
+    "about": "À propos",
+    "allProjects": "Tous les projets",
+    "backToTop": "Retour en haut",
+    "closeMenu": "Fermer le menu",
+    "downloadResume": "Télécharger le CV",
+    "getInTouch": "Me contacter",
+    "home": "{name} - accueil",
+    "journey": "Parcours",
+    "language": "Langue",
+    "mobile": "Navigation mobile",
+    "openMenu": "Ouvrir le menu",
+    "primary": "Navigation principale",
+    "skills": "Compétences",
+    "skipToContent": "Aller au contenu",
+    "work": "Projets"
+  },
+  "notFound": {
+    "description": "Le lien est peut-être obsolète, ou la page a été déplacée. Tout le travail est toujours ici.",
+    "home": "Retour à l'accueil",
+    "metaTitle": "Page introuvable",
+    "projects": "Parcourir les projets",
+    "title": "Cette page n'existe pas."
+  },
+  "projects": {
+    "all": "Tous",
+    "back": "Retour aux projets mis en avant",
+    "clearSearch": "Effacer la recherche",
+    "client": "Sites web",
+    "count": "{count, plural, one {# projet} other {# projets}}",
+    "desktop": "Outils",
+    "empty": "Aucun projet ne correspond.",
+    "filterLabel": "Filtrer par catégorie",
+    "metaDescription": "Découvrez les systèmes d'agents IA sécurisés, les outils de cybersécurité et les produits full-stack de Sohail Koutari, avec le code source et les décisions techniques.",
+    "metaTitle": "Projets",
+    "mobile": "IA et agents",
+    "reset": "Réinitialiser les filtres",
+    "searchLabel": "Rechercher des projets",
+    "searchPlaceholder": "Rechercher un projet ou une technologie",
+    "thumbnailPlaceholder": "Aperçu de {title}",
+    "title": "Tous les projets",
+    "web": "Web"
+  },
+  "showcase": {
+    "heading": "Projets sélectionnés",
+    "viewAll": "Voir les {count} projets",
+    "viewProject": "Voir le projet"
+  },
+  "skills": {
+    "ai": "Agents IA",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "practice": "Ingénierie",
+    "security": "Sécurité"
+  }
+}

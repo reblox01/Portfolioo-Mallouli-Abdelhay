@@ -3,17 +3,16 @@ import { defineRouting } from "next-intl/routing";
 /**
  * Locale routing.
  *
- * English and German. German is here because it is the one additional language
- * whose translations can actually be verified — and because the `/bewerbung`
- * route (a German word) previously served English copy, which only made sense
- * once German was a real locale rather than a route name.
+ * English and French. French is Sohail's working language in Casablanca, so
+ * recruiters and clients there read the same portfolio in French under `/fr`,
+ * including the `/candidature` application page.
  *
  * `localePrefix: "as-needed"` keeps English un-prefixed at `/`, so every URL
- * that exists today keeps working and no SEO is disrupted. German lives under
- * `/de`.
+ * that exists today keeps working and no SEO is disrupted. French lives under
+ * `/fr`.
  */
 export const routing = defineRouting({
-  locales: ["en", "de"],
+  locales: ["en", "fr"],
   defaultLocale: "en",
   localePrefix: "as-needed",
 });

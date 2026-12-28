@@ -14,7 +14,7 @@ are Sohail's.
 ## Stack
 
 - Next.js 16, React 19, TypeScript, Tailwind CSS 4, framer-motion
-- next-intl, bilingual English and German (`/` and `/de`)
+- next-intl, bilingual English and French (`/` and `/fr`)
 - Admin dashboard at `/dashboard` with Clerk auth and Prisma + PostgreSQL
 
 ## Run locally

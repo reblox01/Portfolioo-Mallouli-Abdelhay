@@ -18,34 +18,34 @@ import type { TechKey } from "@/lib/tech-icons";
  */
 
 type DbProject = {
-  slug: string; title: string; taglineEn: string; taglineDe: string;
-  summaryEn: string; summaryDe: string; roleEn: string; roleDe: string;
+  slug: string; title: string; taglineEn: string; taglineFr: string;
+  summaryEn: string; summaryFr: string; roleEn: string; roleFr: string;
   year: string; status: string; categories: string[]; stack: string[];
-  stackExtras: string[]; highlightsEn: string[]; highlightsDe: string[];
-  problemEn: string | null; problemDe: string | null;
-  solutionEn: string | null; solutionDe: string | null;
-  coverSrc: string | null; coverAltEn: string; coverAltDe: string;
-  accent: string; headlineEn: string[]; headlineDe: string[];
+  stackExtras: string[]; highlightsEn: string[]; highlightsFr: string[];
+  problemEn: string | null; problemFr: string | null;
+  solutionEn: string | null; solutionFr: string | null;
+  coverSrc: string | null; coverAltEn: string; coverAltFr: string;
+  accent: string; headlineEn: string[]; headlineFr: string[];
   liveUrl: string | null; sourceUrl: string | null; displayUrl: string | null;
   team: string | null; featured: boolean;
 };
 
-function pick(locale: string, en: string, de: string): string {
-  return locale === "de" && de ? de : en;
+function pick(locale: string, en: string, fr: string): string {
+  return locale === "fr" && fr ? fr : en;
 }
-function pickList(locale: string, en: string[], de: string[]): string[] {
-  return locale === "de" && de.length > 0 ? de : en;
+function pickList(locale: string, en: string[], fr: string[]): string[] {
+  return locale === "fr" && fr.length > 0 ? fr : en;
 }
 
 function dbProjectToProject(row: DbProject, locale: string): Project {
-  const headline = pickList(locale, row.headlineEn, row.headlineDe);
+  const headline = pickList(locale, row.headlineEn, row.headlineFr);
   return {
     slug: row.slug,
     title: row.title,
-    tagline: pick(locale, row.taglineEn, row.taglineDe),
-    summary: pick(locale, row.summaryEn, row.summaryDe),
+    tagline: pick(locale, row.taglineEn, row.taglineFr),
+    summary: pick(locale, row.summaryEn, row.summaryFr),
     year: row.year,
-    role: pick(locale, row.roleEn, row.roleDe),
+    role: pick(locale, row.roleEn, row.roleFr),
     categories: row.categories as ProjectCategory[],
     stack: row.stack.filter((key) => key in SKILLS || key.length > 0) as TechKey[],
     stackExtras: row.stackExtras,
@@ -53,7 +53,7 @@ function dbProjectToProject(row: DbProject, locale: string): Project {
     status: row.status as ProjectStatus,
     url: row.displayUrl ?? undefined,
     cover: row.coverSrc
-      ? { src: row.coverSrc, alt: pick(locale, row.coverAltEn, row.coverAltDe) || row.title }
+      ? { src: row.coverSrc, alt: pick(locale, row.coverAltEn, row.coverAltFr) || row.title }
       : undefined,
     poster: row.coverSrc
       ? {
@@ -65,9 +65,9 @@ function dbProjectToProject(row: DbProject, locale: string): Project {
         }
       : undefined,
     team: row.team ?? undefined,
-    problem: pick(locale, row.problemEn ?? "", row.problemDe ?? "") || undefined,
-    solution: pick(locale, row.solutionEn ?? "", row.solutionDe ?? "") || undefined,
-    highlights: pickList(locale, row.highlightsEn, row.highlightsDe),
+    problem: pick(locale, row.problemEn ?? "", row.problemFr ?? "") || undefined,
+    solution: pick(locale, row.solutionEn ?? "", row.solutionFr ?? "") || undefined,
+    highlights: pickList(locale, row.highlightsEn, row.highlightsFr),
     links: {
       live: row.liveUrl ?? undefined,
       source: row.sourceUrl ?? undefined,
@@ -212,24 +212,24 @@ export async function getPublicMilestones(
       ...education.map((row) => ({
         kind: "Education" as const,
         year: String(row.startDate.getFullYear()),
-        period: pick(locale, row.periodEn, row.periodDe),
-        title: pick(locale, row.programmeEn, row.programmeDe),
-        detail: pick(locale, row.detailEn, row.detailDe),
+        period: pick(locale, row.periodEn, row.periodFr),
+        title: pick(locale, row.programmeEn, row.programmeFr),
+        detail: pick(locale, row.detailEn, row.detailFr),
         meta: `${row.school} · ${row.location}`,
         sortKey: row.startDate.getTime(),
-        details: pickList(locale, row.detailsEn, row.detailsDe),
+        details: pickList(locale, row.detailsEn, row.detailsFr),
         tech: row.tech,
       })),
       ...experience.map((row) => ({
         kind: "Role" as const,
         year: String(row.startDate.getFullYear()),
-        period: pick(locale, row.periodEn, row.periodDe),
-        title: pick(locale, row.roleEn, row.roleDe),
-        detail: pick(locale, row.summaryEn, row.summaryDe),
+        period: pick(locale, row.periodEn, row.periodFr),
+        title: pick(locale, row.roleEn, row.roleFr),
+        detail: pick(locale, row.summaryEn, row.summaryFr),
         meta: `${row.company} · ${row.location}`,
         sortKey: row.startDate.getTime(),
-        details: pickList(locale, row.achievementsEn, row.achievementsDe),
-        headings: pickList(locale, row.headingsEn, row.headingsDe),
+        details: pickList(locale, row.achievementsEn, row.achievementsFr),
+        headings: pickList(locale, row.headingsEn, row.headingsFr),
         tech: [],
       })),
     ];

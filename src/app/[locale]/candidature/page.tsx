@@ -28,23 +28,23 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "bewerbung" });
+  const t = await getTranslations({ locale, namespace: "candidature" });
 
   // Shared directly with employers. Keep crawlers able to read the noindex directive.
   return {
-    ...pageMetadata("/bewerbung", locale, t("metaTitle"), t("metaDescription")),
+    ...pageMetadata("/candidature", locale, t("metaTitle"), t("metaDescription")),
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   };
 }
 
 /**
- * /bewerbung — application pitch.
+ * /candidature — application pitch.
  *
  * A single reading column rather than the earlier split-screen: a recruiter
  * scanning this wants one uninterrupted line of argument, and a pinned
  * portrait alongside it competes for attention without adding information.
  */
-export default async function BewerbungPage({
+export default async function CandidaturePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -52,7 +52,7 @@ export default async function BewerbungPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("bewerbung");
+  const t = await getTranslations("candidature");
   const tCareer = await getTranslations("career");
   const pitch = t.raw("pitch") as string[];
 

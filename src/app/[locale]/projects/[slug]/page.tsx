@@ -51,7 +51,7 @@ export async function generateMetadata({
       url: localisedPath(`/projects/${slug}`, locale),
       type: "article",
       siteName: SITE.name,
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: locale === "fr" ? "fr_MA" : "en_US",
       images: cover
         ? [{ url: cover, alt: project.cover?.alt ?? project.title }]
         : undefined,

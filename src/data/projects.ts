@@ -1,9 +1,9 @@
 import type { TechKey } from "@/lib/tech-icons";
-import { PROJECTS_DE } from "./projects-de";
+import { PROJECTS_FR } from "./projects-fr";
 
 /**
  * Project content for Sohail Koutari. Structural fields (slug, stack, links,
- * images) live here; German prose overlays live in `./projects-de`.
+ * images) live here; French prose overlays live in `./projects-fr`.
  * Only `slug`, `title`, `summary`, `year`, `role`, `stack` and
  * `categories` are required. Optional fields are simply not rendered.
  */
@@ -310,8 +310,8 @@ export function getProjectBySlug(slug: string): Project | undefined {
  * leaving slugs, stacks, URLs, images, and metric numbers untouched.
  */
 export function localizeProject(project: Project, locale: string): Project {
-  if (locale !== "de") return project;
-  const tr = PROJECTS_DE[project.slug];
+  if (locale !== "fr") return project;
+  const tr = PROJECTS_FR[project.slug];
   if (!tr) return project;
 
   return {
@@ -367,12 +367,12 @@ export function getLocalizedProjectBySlug(
   return project ? localizeProject(project, locale) : undefined;
 }
 
-const categoryNamesDE: Partial<Record<ProjectCategory, string>> = {
+const categoryNamesFR: Partial<Record<ProjectCategory, string>> = {
   "Full Stack": "Full-Stack",
-  "AI & LLM": "KI & LLM",
-  Website: "Webseite",
-  Mobile: "Mobil",
-  EdTech: "Bildung",
+  "AI & LLM": "IA et LLM",
+  Website: "Site web",
+  Mobile: "Mobile",
+  EdTech: "Éducation",
   "Open Source": "Open Source",
 };
 
@@ -384,7 +384,7 @@ export function getArchiveProjects(locale: string) {
     slug, title, url, year, tagline, status, categories, stack, stackExtras, poster,
     cover: cover ?? gallery?.[0],
     categoryLabels: categories.map((name) =>
-      locale === "de" ? categoryNamesDE[name] ?? name : name
+      locale === "fr" ? categoryNamesFR[name] ?? name : name
     ),
   }));
 }
