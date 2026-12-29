@@ -85,7 +85,7 @@ export function Journey({ dbMilestones }: { dbMilestones?: Milestone[] | null })
         <header className="relative isolate overflow-hidden rounded-3xl bg-surface-dark text-white md:sticky md:top-28 [@media(max-height:560px)]:static">
           <HeroBackdrop />
           <div className="relative p-6 pb-0 lg:p-9 lg:pb-0">
-            <h2 className="section-title">
+            <h2 data-gsap="split" className="section-title">
               {t("title")}
             </h2>
             <p className="mt-3 max-w-[35ch] text-pretty text-meta leading-6 text-white/75">

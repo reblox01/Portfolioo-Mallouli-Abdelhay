@@ -86,7 +86,7 @@ export default async function CandidaturePage({
 
         {/* Header */}
         <Reveal delay={0.05}>
-          <h1 className="mt-6 text-balance text-[clamp(1.75rem,8.75vw,2rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
+          <h1 data-gsap="split" className="mt-6 text-balance text-[clamp(1.75rem,8.75vw,2rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
             {t("headline")}
           </h1>
 
@@ -108,7 +108,7 @@ export default async function CandidaturePage({
         {/* Pitch */}
         <Reveal delay={0.15}>
           <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
-            <h2 className="content-title">{t("whatIBring")}</h2>
+            <h2 data-gsap="split" className="content-title">{t("whatIBring")}</h2>
             <ul className="mt-5 space-y-5">
               {pitch.map((point) => (
                 <li
@@ -129,7 +129,7 @@ export default async function CandidaturePage({
         {/* Experience */}
         <Reveal delay={0.2}>
           <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
-            <h2 className="content-title">{t("experience")}</h2>
+            <h2 data-gsap="split" className="content-title">{t("experience")}</h2>
 
             <ol className="mt-5 space-y-10">
               {experience.map((job) => (
@@ -170,7 +170,7 @@ export default async function CandidaturePage({
         {/* Languages */}
         <Reveal delay={0.25}>
           <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
-            <h2 className="content-title">{t("languages")}</h2>
+            <h2 data-gsap="split" className="content-title">{t("languages")}</h2>
             <ul className="mt-8">
               {LANGUAGES.map((lang) => (
                 <li
@@ -192,7 +192,7 @@ export default async function CandidaturePage({
         {/* Close */}
         <Reveal delay={0.3}>
           <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
-            <h2 className="content-title text-ink">
+            <h2 data-gsap="split" className="content-title text-ink">
               {t("close")}
             </h2>
             <p className="mt-3 text-pretty text-body leading-[1.7] text-secondary">

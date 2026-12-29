@@ -15,7 +15,7 @@ export function JourneyCard({
   const t = useTranslations("journey");
   if (milestone.kind === "Outlook") {
     return (
-      <li className="relative pl-8 sm:pl-12">
+      <li data-gsap="reveal" className="relative pl-8 sm:pl-12">
         <span aria-hidden="true" className="absolute top-6 left-1 z-10 size-2 rounded-full bg-primary">
           <span className="absolute inset-0 rounded-full bg-primary/60 motion-safe:animate-ping" />
         </span>
@@ -28,7 +28,7 @@ export function JourneyCard({
   }
 
   return (
-    <li className="group relative pl-8 sm:pl-12">
+    <li data-gsap="reveal" className="group relative pl-8 sm:pl-12">
       <span
         aria-hidden="true"
         className={cn(

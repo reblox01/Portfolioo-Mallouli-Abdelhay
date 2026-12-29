@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type Lenis from "lenis";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 let activeScroll: Lenis | undefined;
 
@@ -11,28 +12,46 @@ export function scrollToTop() {
   else window.scrollTo({ top: 0 });
 }
 
-/** Touch and reduced-motion visitors use native scrolling and skip the download. */
+/**
+ * Lenis smooth scroll synced with GSAP ScrollTrigger on one loop:
+ * Lenis scroll events update ScrollTrigger, the GSAP ticker drives
+ * Lenis (seconds converted to milliseconds), lag smoothing off so
+ * scrubbed animations never jitter. Touch and reduced-motion
+ * visitors use native scrolling and skip the download.
+ */
 export function SmoothScroll() {
   useEffect(() => {
     const native = window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)");
     let disposed = false;
+    let rafTick: ((time: number) => void) | undefined;
+
+    function teardown() {
+      if (rafTick) gsap.ticker.remove(rafTick);
+      rafTick = undefined;
+      activeScroll?.destroy();
+      activeScroll = undefined;
+    }
 
     async function sync() {
       if (native.matches) {
-        activeScroll?.destroy();
-        activeScroll = undefined;
+        teardown();
         return;
       }
       const { default: Lenis } = await import("lenis");
       if (disposed || native.matches || activeScroll) return;
-      activeScroll = new Lenis({
-        autoRaf: true,
+      const lenis = new Lenis({
         duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: 2,
       });
+      activeScroll = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      rafTick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(rafTick);
+      gsap.ticker.lagSmoothing(0);
+      ScrollTrigger.refresh();
     }
 
     void sync();
@@ -40,8 +59,7 @@ export function SmoothScroll() {
     return () => {
       disposed = true;
       native.removeEventListener("change", sync);
-      activeScroll?.destroy();
-      activeScroll = undefined;
+      teardown();
     };
   }, []);
 

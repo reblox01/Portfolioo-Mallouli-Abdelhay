@@ -16,7 +16,7 @@ export async function Bento() {
     <Section id="skills" tone="subtle" className="md:py-16">
       <Container>
         <SectionHeading title={t("title")} />
-        <div id="credentials" className="mt-6 border-y border-line-strong sm:mt-8">
+        <div id="credentials" data-gsap="reveal" className="mt-6 border-y border-line-strong sm:mt-8">
           <Skills groups={skillGroups} />
           <LanguagesCard languages={LANGUAGES} />
           <CertificationsButton certifications={certifications} />

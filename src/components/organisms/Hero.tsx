@@ -26,11 +26,11 @@ export async function Hero() {
         <Container className="relative z-10">
           <div className="mt-6 grid items-start gap-6 max-sm:[@media(max-height:750px)]:mt-4 max-sm:[@media(max-height:750px)]:gap-4 lg:mt-[clamp(1.25rem,3svh,2.5rem)] lg:landscape:grid-cols-[minmax(0,1fr)_min(40vw,28rem)] lg:gap-8 xl:gap-12">
             <div>
-              <h1 className="text-balance text-[clamp(2rem,min(11.5vw,7.2svh),4.5rem)] max-sm:[&:lang(fr)]:text-[8.5vw] sm:[&:lang(fr)]:text-[min(8.5vw,4.5rem)] font-[650] leading-[1.03] tracking-tight text-white [overflow-wrap:anywhere] sm:portrait:text-[min(8.5vw,6rem)] lg:landscape:text-[clamp(2.75rem,min(5.45vw,14svh_-_3.8vw),4.5rem)] lg:landscape:[&:lang(fr)]:text-[clamp(2.6rem,min(4.65vw,6.8svh),4.5rem)]">
+              <h1 data-gsap="hero-title" className="text-balance text-[clamp(2rem,min(11.5vw,7.2svh),4.5rem)] max-sm:[&:lang(fr)]:text-[8.5vw] sm:[&:lang(fr)]:text-[min(8.5vw,4.5rem)] font-[650] leading-[1.03] tracking-tight text-white [overflow-wrap:anywhere] sm:portrait:text-[min(8.5vw,6rem)] lg:landscape:text-[clamp(2.75rem,min(5.45vw,14svh_-_3.8vw),4.5rem)] lg:landscape:[&:lang(fr)]:text-[clamp(2.6rem,min(4.65vw,6.8svh),4.5rem)]">
                 {profile.role}
               </h1>
               {profile.availability && (
-                <p className="mt-3 flex items-center gap-2.5 text-meta text-white/75">
+                <p data-gsap="hero-fade" className="mt-3 flex items-center gap-2.5 text-meta text-white/75">
                   <StatusDot />
                   {profile.availability}
                 </p>
@@ -38,11 +38,11 @@ export async function Hero() {
             </div>
 
             <div className="max-w-xl lg:landscape:pt-2 lg:portrait:max-w-2xl">
-              <p className="text-pretty text-body leading-[1.7] text-white/70 max-sm:[@media(max-height:750px)]:text-meta max-sm:[@media(max-height:750px)]:leading-[1.45] sm:text-lead lg:portrait:text-xl lg:portrait:leading-relaxed">
+              <p data-gsap="hero-fade" className="text-pretty text-body leading-[1.7] text-white/70 max-sm:[@media(max-height:750px)]:text-meta max-sm:[@media(max-height:750px)]:leading-[1.45] sm:text-lead lg:portrait:text-xl lg:portrait:leading-relaxed">
                 {profile.heroIntro}
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 max-sm:[@media(max-height:750px)]:mt-4 max-sm:[@media(max-height:750px)]:gap-2 sm:flex-row sm:flex-wrap sm:items-center lg:portrait:mt-8">
+              <div data-gsap="hero-fade" className="mt-6 flex flex-col gap-3 max-sm:[@media(max-height:750px)]:mt-4 max-sm:[@media(max-height:750px)]:gap-2 sm:flex-row sm:flex-wrap sm:items-center lg:portrait:mt-8">
                 <ButtonLink
                   href={localisedPath(HERO.primaryCta.href, locale)}
                   size="lg"
@@ -77,7 +77,7 @@ export async function Hero() {
           <div className={styles.sunrise} aria-hidden="true">
             <div className={styles.light} />
           </div>
-          <NameMark placement="hero" name={profile.name} />
+          <div data-gsap="hero-name"><NameMark placement="hero" name={profile.name} /></div>
         </div>
       </div>
     </section>

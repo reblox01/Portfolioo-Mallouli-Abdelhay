@@ -10,6 +10,8 @@ const DAY = 24 * 60 * 60 * 1000;
 
 export default async function DashboardHome() {
   const db = getDb();
+  // Server component rendered per request; current time is the point.
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
   const since30 = new Date(now - 30 * DAY);
   const since7 = new Date(now - 7 * DAY);

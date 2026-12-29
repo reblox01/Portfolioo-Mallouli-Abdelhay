@@ -22,7 +22,7 @@ export function ProjectCover({ project, sizes, eager, format = "wide" }: CoverPr
   const src = poster?.screen ?? cover?.src ?? project.gallery?.[0]?.src;
   if (!src) return <span className="m-auto text-ink">{project.title}</span>;
   if (!poster) {
-    return <Image src={src} alt={cover?.alt ?? ""} fill sizes={sizes} loading={loading} fetchPriority={eager ? "high" : undefined} className="object-cover object-top" />;
+    return <Image data-gsap="parallax" src={src} alt={cover?.alt ?? ""} fill sizes={sizes} loading={loading} fetchPriority={eager ? "high" : undefined} className="object-cover object-top" />;
   }
 
   return (
@@ -46,6 +46,7 @@ export function ProjectCover({ project, sizes, eager, format = "wide" }: CoverPr
         <div className={styles.monitor}>
           <div className={styles.display}>
             <Image
+              data-gsap="parallax"
               src={src}
               alt=""
               fill

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Navbar } from "@/components/organisms/Navbar";
 import { Footer } from "@/components/organisms/Footer";
 import { VisitTracker } from "@/components/molecules/VisitTracker";
+import { GsapMotion } from "@/components/motion/GsapMotion";
 
 const ScrollProgress = dynamic(
   () =>
@@ -38,6 +39,7 @@ export async function PageShell({
   return (
     <>
       <ScrollProgress />
+      <GsapMotion />
       <VisitTracker />
       <Navbar
         trackSections={trackSections}

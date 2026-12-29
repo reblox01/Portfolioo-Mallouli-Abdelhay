@@ -26,7 +26,7 @@ export async function About() {
 
       <Container className="relative z-10 grid max-w-6xl items-start gap-7 py-section-sm md:grid-cols-[1fr_2fr] md:gap-12 md:py-section lg:gap-20">
         <Reveal className="flex flex-wrap items-center justify-between gap-5 md:flex-col md:items-start md:gap-7">
-          <h2 className="section-title text-white">
+          <h2 data-gsap="split" className="section-title text-white">
             {t("heading")}
           </h2>
           <div className="flex items-center gap-5 md:flex-col md:items-start md:gap-7">

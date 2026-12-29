@@ -13,7 +13,7 @@ export async function FAQ() {
         <SectionHeading title={t("title")} />
         <div className="divide-y divide-line-strong border-y border-line-strong">
           {items.map(({ question, answer }) => (
-            <details key={question} className="group">
+            <details key={question} data-gsap="reveal" className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-4 text-body font-medium tracking-tight sm:text-base [&::-webkit-details-marker]:hidden">
                 {question}
                 <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line-strong transition-colors group-open:bg-primary group-hover:bg-white">

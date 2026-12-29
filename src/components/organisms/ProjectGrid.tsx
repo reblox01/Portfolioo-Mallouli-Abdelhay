@@ -86,7 +86,7 @@ export function ProjectGrid({ projects }: { projects: ArchiveProject[] }) {
   return (
     <div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-4 sm:mt-5">
-        <h1 className="text-display-sm font-semibold tracking-tight text-ink sm:text-display-md">
+        <h1 data-gsap="split" className="text-display-sm font-semibold tracking-tight text-ink sm:text-display-md">
           {t("title")}
         </h1>
         <div className="relative w-full sm:max-w-[18rem]">

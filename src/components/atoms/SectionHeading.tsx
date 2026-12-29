@@ -36,6 +36,7 @@ export function SectionHeading({
       )}
     >
       <Heading
+        data-gsap="split"
         className={clsx(
           "section-title max-w-[24ch]",
           dark ? "text-white" : "text-ink",

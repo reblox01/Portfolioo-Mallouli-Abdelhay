@@ -19,7 +19,7 @@ export async function ProjectShowcaseCard({
 
   const status = await getTranslations("caseStudy");
   return (
-    <Link prefetch={false}
+    <Link prefetch={false} data-gsap="reveal"
       href={`/projects/${project.slug}`}
       className={cn(styles.card, "group relative block rounded-3xl focus-visible:outline-offset-4", className)}
     >
