@@ -3,7 +3,7 @@
  * Sohail's current portfolio admin. One config drives list, create and
  * edit screens for every model.
  */
-export type FieldType = "text" | "textarea" | "list" | "checkbox" | "number" | "date" | "select";
+export type FieldType = "text" | "textarea" | "list" | "checkbox" | "number" | "date" | "select" | "image";
 
 export interface AdminField {
   name: string;
@@ -36,6 +36,8 @@ const num = (name: string, label: string): AdminField =>
   ({ name, label, type: "number" });
 const date = (name: string, label: string, required = false): AdminField =>
   ({ name, label, type: "date", required });
+const image = (name: string, label: string): AdminField =>
+  ({ name, label, type: "image", hint: "Upload to Vercel Blob, or paste a URL / local path" });
 
 export const ADMIN_SECTIONS: AdminSection[] = [
   {
@@ -54,7 +56,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       list("highlightsEn", "Highlights (EN)"), list("highlightsFr", "Highlights (FR)"),
       area("problemEn", "Problem (EN)"), area("problemFr", "Problem (FR)"),
       area("solutionEn", "Solution (EN)"), area("solutionFr", "Solution (FR)"),
-      text("coverSrc", "Cover image path"), text("coverAltEn", "Cover alt (EN)"),
+      image("coverSrc", "Cover image"), text("coverAltEn", "Cover alt (EN)"),
       text("coverAltFr", "Cover alt (FR)"), text("accent", "Accent colour"),
       list("headlineEn", "Poster headline lines (EN)"),
       list("headlineFr", "Poster headline lines (FR)"),
@@ -148,7 +150,7 @@ export const SINGLETON_SECTIONS = [
       list("aboutParagraphsEn", "About paragraphs (EN)"),
       list("aboutParagraphsFr", "About paragraphs (FR)"),
       text("location", "Location", true),
-      text("avatarUrl", "Avatar URL"),
+      image("avatarUrl", "Profile photo"),
     ],
   },
   {
