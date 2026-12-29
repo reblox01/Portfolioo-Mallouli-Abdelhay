@@ -20,14 +20,17 @@ const MilestoneDialog = dynamic(
 );
 
 /** The timeline stays readable independently of scroll position. */
-export function Journey() {
+export function Journey({ dbMilestones }: { dbMilestones?: Milestone[] | null }) {
   const t = useTranslations("journey");
   const tCareer = useTranslations("career");
   const reduceMotion = useMotionPreference();
   const trackRef = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<Milestone | null>(null);
-  const milestones = useMemo(() => buildMilestones(tCareer), [tCareer]);
+  const milestones = useMemo(
+    () => dbMilestones ?? buildMilestones(tCareer),
+    [dbMilestones, tCareer],
+  );
 
   const entries = milestones.filter(({ kind }) => kind !== "Outlook");
   const spine = useRef<HTMLDivElement>(null);

@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { getTranslations } from "next-intl/server";
 import { BRAND_INK, BRAND_PRIMARY } from "@/lib/brand";
 import { routing } from "@/i18n/routing";
 import { SITE } from "@/data/content";
+import { getPublicProfile } from "@/lib/content-db";
 
 /**
  * The social share card.
@@ -15,7 +15,7 @@ import { SITE } from "@/data/content";
  * 1200×630 is the format every platform crops from; going smaller gets
  * upscaled and going larger is discarded.
  *
- * Generated per locale, so a German share shows the German role line.
+ * Generated per locale, so a French share shows the French role line.
  *
  * As with the icons, this runs through Satori rather than the DOM: no
  * stylesheet, no custom properties, no Tailwind. Colours come from the shared
@@ -24,7 +24,7 @@ import { SITE } from "@/data/content";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export const alt = `${SITE.name} — portfolio`;
+export const alt = `${SITE.name} - portfolio`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,7 +36,7 @@ export default async function OpengraphImage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
+  const profile = await getPublicProfile(locale);
 
   return new ImageResponse(
     (
@@ -79,7 +79,7 @@ export default async function OpengraphImage({
             </svg>
           </div>
           <span style={{ fontSize: 30, color: "#ffffff", letterSpacing: -0.5 }}>
-            {SITE.name}
+            {profile.name}
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export default async function OpengraphImage({
               lineHeight: 1.05,
             }}
           >
-            {t("role")}
+            {profile.role}
           </span>
 
           {/* The accent rule — the one piece of brand colour in the frame. */}
@@ -106,7 +106,7 @@ export default async function OpengraphImage({
           />
 
           <span style={{ fontSize: 30, color: "rgba(255,255,255,0.65)" }}>
-            {SITE.location}
+            {profile.location}
           </span>
         </div>
       </div>

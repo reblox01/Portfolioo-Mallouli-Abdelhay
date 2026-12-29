@@ -4,7 +4,7 @@ import { localeAlternates, localisedPath } from "@/i18n/routing";
 
 export function pageMetadata(path: string, locale: string, title: string, description: string): Metadata {
   const images = ["/" + locale + "/opengraph-image"];
-  const shareTitle = title + " — " + SITE.name;
+  const shareTitle = title + " - " + SITE.name;
   return {
     title,
     description,
@@ -14,7 +14,7 @@ export function pageMetadata(path: string, locale: string, title: string, descri
       description,
       url: localisedPath(path, locale),
       siteName: SITE.name,
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: locale === "fr" ? "fr_MA" : "en_US",
       type: "website",
       images,
     },

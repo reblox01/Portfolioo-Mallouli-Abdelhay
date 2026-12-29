@@ -30,9 +30,16 @@ export function Navbar({
   trackSections = false,
   /** See `PageShell` — false on every page that opens on light canvas. */
   darkHero = false,
+  name = SITE.name,
+  email = SITE.email,
+  resumeHref = SITE.resumeHref,
 }: {
   trackSections?: boolean;
   darkHero?: boolean;
+  /** Admin profile / contact overrides from the DB, static fallback. */
+  name?: string;
+  email?: string;
+  resumeHref?: string;
 }) {
   const t = useTranslations("nav");
   const reduceMotion = useMotionPreference();
@@ -150,14 +157,14 @@ export function Navbar({
             <Link prefetch={false}
               href="/"
               onClick={closeMenu}
-              aria-label={t("home", { name: SITE.name })}
+              aria-label={t("home", { name })}
               className="group/logo flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary transition-transform duration-200 ease-out group-hover/logo:-rotate-6">
                 <Logo className="h-full w-full text-ink" />
               </span>
               <span className="text-sm font-brand font-medium tracking-tight text-white sm:text-body">
-                {SITE.name}
+                {name}
               </span>
             </Link>
 
@@ -202,7 +209,7 @@ export function Navbar({
                * longer exists as a scroll target.
                */}
               <ButtonLink
-                href={`mailto:${SITE.email}`}
+                href={`mailto:${email}`}
                 size="sm"
                 className="hidden min-h-11 sm:inline-flex lg:pointer-fine:min-h-9"
               >
@@ -271,11 +278,11 @@ export function Navbar({
                     <LocaleSwitcher onSelect={closeMenu} />
                   </div>
 
-                  <ButtonLink href={`mailto:${SITE.email}`} className="mt-4 min-h-11 w-full shrink-0 sm:hidden" onClick={closeMenu}>
+                  <ButtonLink href={`mailto:${email}`} className="mt-4 min-h-11 w-full shrink-0 sm:hidden" onClick={closeMenu}>
                     {t("getInTouch")}
                   </ButtonLink>
                   <ButtonLink
-                    href={SITE.resumeHref}
+                    href={resumeHref}
                     variant="secondary"
                     size="md"
                     className="mt-3 min-h-11 w-full shrink-0"

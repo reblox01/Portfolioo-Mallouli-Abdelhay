@@ -51,7 +51,7 @@ export function buildMilestones(tCareer: CareerTranslator): Milestone[] {
     return {
       year: entry.startDate.slice(0, 4),
       period: tCareer(`education.${entry.id}.period`),
-      sortKey: Date.parse(entry.startDate),
+      sortKey: entry.order,
       kind: "Education",
       title: tCareer(`education.${entry.id}.programme`),
       detail: tCareer(`education.${entry.id}.detail`),
@@ -65,13 +65,17 @@ export function buildMilestones(tCareer: CareerTranslator): Milestone[] {
   });
 
   const roles: Milestone[] = EXPERIENCE.map((job) => ({
-    year: job.startDate.slice(0, 4),
+    // No invented dates: entries without a known range show their period
+    // label (Internship, Current) as the big journey marker instead.
+    year: job.startDate
+      ? job.startDate.slice(0, 4)
+      : tCareer(`experience.${job.id}.period`),
     period: tCareer(`experience.${job.id}.period`),
-    sortKey: Date.parse(job.startDate),
+    sortKey: job.order,
     kind: "Role",
     title: tCareer(`experience.${job.id}.role`),
     detail: tCareer(`experience.${job.id}.summary`),
-    meta: `${job.company} · ${job.location}`,
+    meta: [job.company, job.location].filter(Boolean).join(" · "),
     source: job.source,
     remote: job.remote,
     headings: tCareer.raw(`experience.${job.id}.headings`) as string[],

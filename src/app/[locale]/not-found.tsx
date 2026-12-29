@@ -18,7 +18,7 @@ import { Reveal } from "@/components/motion/Reveal";
  * decorates the DOM (ColorZilla's `cz-shortcut-listen`, password managers)
  * produced a hydration mismatch in the console on every 404.
  *
- * It also means a German visitor hitting a dead link stays in German.
+ * It also means a French visitor hitting a dead link stays in French.
  *
  * Note the explicit `locale`. `not-found.tsx` is handed no params, so a bare
  * `getTranslations()` falls back to reading the request headers — which flips

@@ -1,21 +1,21 @@
 {
   "meta": {
-    "role": "Software Developer",
-    "description": "Abdelhay Mallouli is a software developer based in Tangier, Morocco, with a focus on web applications, C# and .NET."
+    "role": "Cybersecurity Engineer",
+    "description": "Sohail Koutari is a cybersecurity engineer in Casablanca, Morocco, building secure AI agent systems and full-stack products."
   },
   "nav": {
     "work": "Work",
     "skills": "Skills",
     "about": "About",
     "journey": "Journey",
-    "home": "{name} — home",
+    "home": "{name} - home",
     "primary": "Primary",
     "mobile": "Mobile",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "getInTouch": "Get in touch",
     "allProjects": "All projects",
-    "downloadResume": "Download résumé",
+    "downloadResume": "Download CV",
     "backToTop": "Back to top",
     "skipToContent": "Skip to content",
     "language": "Language"
@@ -25,17 +25,23 @@
     "allProjects": "All projects",
     "evidence": "Skills",
     "faq": "FAQ",
-    "resume": "Résumé",
+    "resume": "CV",
     "getInTouch": "Get in touch",
     "contactHeading": "Contact",
-    "contactBody": "Hiring a developer? Email me a little about the role and the team I’d be working with."
+    "contactBody": "Building something secure, or hiring? Email me a little about the project or the role and the team I would work with.",
+    "formName": "Your name",
+    "formEmail": "Your email",
+    "formMessage": "Tell me about the project or role",
+    "formSend": "Send message",
+    "formSent": "Message sent. I will reply by email.",
+    "formError": "Could not send. Please email me directly."
   },
   "hero": {
-    "availability": "Available for full-time work",
-    "headline": "Software Developer",
-    "intro": "I build web apps and automate repetitive work. My current focus is backend development with C# and .NET.",
+    "availability": "Open to cybersecurity and secure AI roles",
+    "headline": "Cybersecurity Engineer",
+    "intro": "I build secure AI agent systems and full-stack products that ship. VP Projects at Enactus EMSI Casa, based in Casablanca.",
     "primaryCta": "View projects",
-    "secondaryCta": "Download résumé"
+    "secondaryCta": "Download CV"
   },
   "evidence": {
     "title": "Skills",
@@ -49,7 +55,7 @@
   },
   "journey": {
     "title": "My journey",
-    "description": "From SOLICODE in Tangier to teams in Morocco and Germany.",
+    "description": "From OFPPT Settat to EMSI Casablanca, Enactus leadership and shipped products.",
     "seeMore": "See more",
     "previous": "Previous milestone",
     "next": "Next milestone",
@@ -58,8 +64,8 @@
     "close": "Close",
     "kind": {
       "Education": "Education",
-      "Role": "Internship",
-      "Outlook": "Next role"
+      "Role": "Experience",
+      "Outlook": "Next step"
     },
     "prevShort": "Previous",
     "nextShort": "Next",
@@ -73,85 +79,91 @@
       "Contract": "Contract",
       "Internship": "Internship",
       "Freelance": "Freelance",
-      "remote": "remote"
+      "Leadership": "Leadership",
+      "remote": "remote",
+      "Current": "Current"
     },
     "education": {
-      "baccalaureate": {
-        "programme": "Baccalaureate in Physical Sciences",
-        "period": "Sep 2023 – Jun 2024",
-        "detail": "I finished secondary school with a focus on physics and chemistry.",
-        "details": []
-      },
-      "solicode-web": {
-        "programme": "Full-Stack Web Development",
-        "period": "Sep 2024 – Jul 2025",
-        "detail": "I built web applications from the database to the interface.",
+      "ofppt": {
+        "programme": "Specialised Technician, Digital Development, Web Full Stack",
+        "period": "2022 - 2024",
+        "detail": "I trained as a full-stack web developer at ISTA Settat and shipped complete web applications, database to interface.",
         "details": [
-          "Modelled relational data in MySQL and built PHP backends with PDO.",
-          "Built React interfaces and reviewed changes with teammates in Git."
+          "Built full-stack web applications with modern JavaScript frameworks and relational databases.",
+          "Worked in teams with Git, code review and iterative delivery."
         ],
-        "certificateName": "Certificate of Completion: Web Development"
+        "certificateName": "Specialised Technician diploma, Web Full Stack"
       },
-      "solicode-mobile": {
-        "programme": "Mobile Development",
-        "period": "Sep 2025 – Jul 2026",
-        "detail": "I built native Android apps in Kotlin with Jetpack Compose.",
+      "emsi": {
+        "programme": "Computer Engineering and Networks, Cybersecurity",
+        "period": "2025 - 2028",
+        "detail": "Fourth year engineering student at EMSI Casablanca, specialising in cybersecurity and network infrastructure, graduating 2028.",
         "details": [
-          "Separated screen state from the interface with MVVM.",
-          "Connected Android clients to REST APIs and practised unit and integration testing."
-        ],
-        "certificateName": "Certificate of Completion in Mobile & Full-Stack Development"
+          "Cybersecurity, network infrastructure and systems administration coursework.",
+          "Building secure AI agent systems alongside the degree, with real shipped products as evidence."
+        ]
       }
     },
     "experience": {
-      "logidesk": {
-        "role": "PHP Developer",
-        "period": "Sep 2026 – Oct 2026",
-        "summary": "I worked across the interface and backend of an existing PHP application.",
+      "enactus": {
+        "role": "Vice President and VP of Projects",
+        "period": "Sep 2026 - Present",
+        "summary": "I coordinate 80+ members and 8 projects at Enactus EMSI Casablanca, national quarter-finalists at SIF 2026.",
         "achievements": [
-          "Fixed bugs in the existing PHP code.",
-          "Updated the application logic and its matching screens together."
+          "Coordinate 80+ members across 8 active projects, with monitoring, planning and team management.",
+          "National quarter-finalists at SIF 2026.",
+          "VP Finance and Sponsorship the previous season, handling budgets and sponsor outreach."
         ],
         "headings": [
-          "Maintenance",
-          "Features"
+          "Coordination",
+          "Competition",
+          "Finance and sponsoring"
         ]
       },
-      "mooroot": {
-        "role": "Full-Stack Developer",
-        "period": "Jun 2026 – Aug 2026",
-        "summary": "I built a tool that generates A4 reports and PowerPoint presentations.",
+      "hult": {
+        "role": "Hult Prize Ambassador and Team Leader",
+        "period": "Dec 2026 - Present",
+        "summary": "Campus ambassador for the Hult Prize at EMSI Casablanca and leader of the team behind Joffer.ma, winners of the 5 Dec 2026 Starthon.",
         "achievements": [
-          "Built reusable React and TypeScript components styled with Tailwind CSS.",
-          "Implemented tenant separation and role-based access in Laravel.",
-          "Integrated the Claude API and wrote automated tests."
+          "Won the 5 Dec 2026 Starthon with Joffer.ma, a challenge-based hiring platform built on proof of work, not CVs.",
+          "Represent the Hult Prize on campus and mentor student teams building social ventures."
         ],
         "headings": [
-          "Report editor",
-          "Access controls",
-          "API & testing"
+          "Starthon win",
+          "Ambassador"
         ]
       },
-      "pragmatic-minds": {
-        "role": "Backend & Automation Developer",
-        "period": "Jul 2025",
-        "summary": "I worked remotely with a German team on Go services and Mattermost plugins.",
+      "exocoms": {
+        "role": "Software Developer Intern",
+        "period": "Internship",
+        "summary": "Internship at EXOCOMS Group, working on an Odoo debranding module and supporting the team on client web work.",
         "achievements": [
-          "Built Moco Bot to compare time entries in MOCO with approved leave in Personio.",
-          "Sent private reminders in Mattermost with links to the dates that needed attention.",
-          "Connected Outlook calendars through Microsoft Graph and OAuth 2.0."
+          "Built and tested an Odoo debranding module with the team.",
+          "Helped a colleague prepare for a freelance interview by explaining how a storefront theme was built."
         ],
         "headings": [
-          "Time tracking",
-          "Private reminders",
-          "Calendar integration"
+          "Odoo module",
+          "Team support"
+        ]
+      },
+      "matissar": {
+        "role": "Web Developer and Security Reviewer",
+        "period": "Current",
+        "summary": "Current work with Matissar: web development and security review, with findings flagged directly to management for fixing.",
+        "achievements": [
+          "Flagged security findings on a company web property to its director, with the fixes that matter first.",
+          "Web work alongside the security review, so fixes land in the product, not in a report."
+        ],
+        "headings": [
+          "Security findings",
+          "Web work"
         ]
       }
     },
     "outlook": {
       "year": "Next",
-      "title": "Software Developer",
-      "detail": "Open to full-time opportunities."
+      "title": "Cybersecurity Engineer",
+      "detail": "Open to cybersecurity, secure AI agent and full-stack opportunities."
     },
     "languages": {
       "ar": {
@@ -160,40 +172,35 @@
       },
       "en": {
         "name": "English",
-        "level": "B2/C1 — Professional"
+        "level": "Professional"
       },
       "fr": {
         "name": "French",
-        "level": "B1 — Intermediate"
-      },
-      "de": {
-        "name": "German",
-        "level": "B1/B2 — Intermediate"
+        "level": "Professional"
       }
     }
   },
   "skills": {
-    "desktop": "Desktop",
+    "security": "Security",
+    "ai": "AI Agents",
     "backend": "Backend",
     "frontend": "Frontend",
-    "mobile": "Mobile",
-    "practice": "Engineering",
-    "hexagonal": "Hexagonal Architecture"
+    "practice": "Engineering"
   },
   "faq": {
     "title": "Common questions",
     "items": [
       {
         "question": "What kind of role are you looking for?",
-        "answer": "I’m looking for a full-time role, ideally working on the backend with C# and .NET."
+        "answer": "Cybersecurity, secure AI agent systems or full-stack roles where security is built in from the start, not bolted on at the end."
       },
       {
         "question": "Are you open to remote work?",
-        "answer": "Yes. I’m based in Tangier and open to joining a remote team or working on-site in Morocco."
+        "answer": "Yes. I am based in Casablanca and open to remote teams or on-site work in Morocco."
       },
       {
         "question": "Do you take on freelance work?",
-        "answer": "I occasionally take on website work. Send me a short brief and your deadline, and I’ll let you know if I have time."
+        "answer": "Yes, through BghitCode, my freelance agency. Send me a short brief and your deadline and I will tell you honestly if it fits."
       }
     ]
   },
@@ -204,7 +211,7 @@
   },
   "projects": {
     "metaTitle": "Projects",
-    "metaDescription": "Explore Abdelhay Mallouli’s C# and .NET tools, web applications and client websites. Browse screenshots, source code and technical decisions.",
+    "metaDescription": "Explore Sohail Koutari's secure AI agent systems, cybersecurity tools and full-stack products, with source code and technical decisions.",
     "count": "{count, plural, one {# project} other {# projects}}",
     "title": "All projects",
     "back": "Back to featured work",
@@ -217,9 +224,9 @@
     "reset": "Reset filters",
     "thumbnailPlaceholder": "{title} thumbnail placeholder",
     "web": "Web",
-    "desktop": "Desktop",
-    "mobile": "Mobile",
-    "client": "Client work"
+    "desktop": "Tools",
+    "mobile": "AI and Agents",
+    "client": "Websites"
   },
   "caseStudy": {
     "preview": "Preview screenshots of {title}",
@@ -254,31 +261,31 @@
     "website": "Client website",
     "application": "Application",
     "development": "In development",
-    "console": "Console application",
+    "console": "Open-source tool",
     "decisions": "Engineering decisions",
     "tradeoff": "Trade-off",
-    "sample": "Console output with sample tasks",
+    "sample": "How the system fits together",
     "live": "Live",
-    "flow": "How check-in works"
+    "flow": "How it works"
   },
-  "bewerbung": {
-    "metaTitle": "Software developer application",
-    "metaDescription": "My experience as a software developer, the way I work and how to reach me.",
+  "candidature": {
+    "metaTitle": "Cybersecurity engineer application",
+    "metaDescription": "My experience as a cybersecurity engineer, the way I work and how to reach me.",
     "back": "Back to portfolio",
-    "downloadResume": "Download résumé",
+    "downloadResume": "Download CV",
     "scheduleCall": "Schedule a call",
     "whatIBring": "How I work",
     "experience": "Experience",
     "languages": "Languages",
     "close": "Let's talk.",
     "availability": "Available for {modes}. Email is the fastest way to reach me.",
-    "modes": "full-time software development and freelance projects",
-    "headline": "Software developer based in Tangier.",
-    "intro": "I’m looking for a full-time role where I can build backend services and make everyday tasks easier. I’ve worked with teams in Morocco and Germany, and I’m currently focusing on C# and .NET.",
+    "modes": "cybersecurity, secure AI agent and full-stack roles and freelance projects",
+    "headline": "Cybersecurity engineer based in Casablanca.",
+    "intro": "I build secure AI agent systems and full-stack products, and I lead projects at Enactus EMSI Casablanca. My work ships: Joffer.ma won the December 2026 Starthon and 9atra took first place in the Impact Track at EMSI.",
     "pitch": [
-      "I maintain legacy code and build new features across the backend and interface.",
-      "I keep changes small and write tests for the rules that are easy to miss.",
-      "When a task takes too many steps, I ask the people doing it to walk me through it before I start coding."
+      "I put guardrails before sensitive actions: authorisation checks, human approval and audit trails in every agent system I build.",
+      "I test like an attacker and build like an engineer, with OWASP application security across the stack.",
+      "I lead teams as well as code: 80+ members and 8 projects coordinated at Enactus EMSI Casablanca."
     ]
   },
   "about": {
@@ -286,10 +293,10 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
-    "intro": "I’m Abdelhay, a software developer from Tangier. I started on the web and got curious about what happens behind the screen.",
+    "intro": "I am Sohail, a cybersecurity engineer from Casablanca. I build secure AI agents and the full-stack products around them.",
     "paragraphs": [
-      "I build Windows apps with C#, .NET and WPF. I keep the business rules separate from the interface so I can test them on their own.",
-      "I like sitting down with someone who does the same task every day and figuring out which steps we can automate."
+      "My foundation is full-stack development, trained at OFPPT and sharpened by shipping real products for real clients through BghitCode, my freelance agency. Now I specialise in cybersecurity at EMSI Casablanca, graduating 2028.",
+      "The thread through everything I build is trust: agents that ask before they act, platforms that judge proof of work over promises, and systems that stay auditable under pressure."
     ]
   },
   "common": {
@@ -301,15 +308,5 @@
     "description": "The link may be out of date, or the page may have moved. The work is all still here.",
     "home": "Back to home",
     "projects": "Browse projects"
-  },
-  "architecture": {
-    "title": "How the code fits together",
-    "menu": "MainMenu reads commands and displays the results in the console.",
-    "manager": "TaskManager validates tasks, sorts priorities and decides what’s overdue.",
-    "contract": "ITaskRepository defines how to load, add, update and delete tasks.",
-    "json": "JsonTaskRepository reads and writes tasks.json between sessions.",
-    "fake": "FakeTaskRepository keeps test data in memory, away from the real task file.",
-    "tests": "Read the overdue task tests",
-    "source": "View source file"
   }
 }

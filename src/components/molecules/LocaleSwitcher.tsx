@@ -9,19 +9,19 @@ import { useLocationSuffix } from "@/hooks/useLocationSuffix";
 /** Shown on the control itself — always in its own language, never translated. */
 const LABELS: Record<Locale, string> = {
   en: "EN",
-  de: "DE",
+  fr: "FR",
 };
 
 /**
- * EN / DE toggle for the navbar.
+ * EN / FR toggle for the navbar.
  *
  * Two locales, so this is a pair of links rather than a dropdown — one click
  * instead of two, and no open/close state to manage. If a third locale is ever
  * added, this should become a menu.
  *
  * `usePathname` from `@/i18n/navigation` returns the path *without* the locale
- * prefix but *with* dynamic segments already resolved — so `/de/projects/venuvibe`
- * comes back as `/projects/venuvibe`. Handing that straight to the locale-aware
+ * prefix but *with* dynamic segments already resolved, so `/fr/projects/joffer`
+ * comes back as `/projects/joffer`. Handing that straight to the locale-aware
  * `Link` keeps the reader on the page they were on rather than sending them
  * home. This works because no route slug is localised; if one ever is, this
  * needs the `pathnames` config and the `{pathname, params}` href form.
