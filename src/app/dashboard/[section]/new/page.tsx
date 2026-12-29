@@ -1,7 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAdminStatus } from "@/lib/admin-auth";
+import { ArrowLeft } from "lucide-react";
 import { getSection } from "@/lib/admin-sections";
-import { AdminShell } from "@/components/admin/AdminShell";
 import { RecordForm } from "@/components/admin/RecordForm";
 import { saveRecord } from "../../actions";
 
@@ -15,16 +15,26 @@ export default async function NewRecord({
   const { section: slug } = await params;
   const section = getSection(slug);
   if (!section) notFound();
-  const status = await getAdminStatus();
-  const email = status.state === "authorised" ? status.email : null;
   return (
-    <AdminShell email={email} active={slug}>
-      <h1 className="text-3xl font-semibold tracking-tight">New: {section.title}</h1>
+    <>
+      <Link
+        href={`/dashboard/${slug}`}
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-secondary hover:text-ink"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" /> Back to {section.title}
+      </Link>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+        New: {section.title}
+      </h1>
+      <p className="mt-2 max-w-2xl leading-relaxed text-secondary">
+        Fill English first, French mirrors it. Leave Published off to save a
+        draft that stays hidden from the public site.
+      </p>
       <RecordForm
         fields={section.fields}
         action={saveRecord.bind(null, slug, null)}
         submitLabel="Create"
       />
-    </AdminShell>
+    </>
   );
 }

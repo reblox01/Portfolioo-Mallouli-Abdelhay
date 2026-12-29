@@ -13,6 +13,8 @@ type ModelDelegate = {
   create: (args: { data: Record<string, unknown> }) => Promise<unknown>;
   update: (args: { where: { id: string }; data: Record<string, unknown> }) => Promise<unknown>;
   delete: (args: { where: { id: string } }) => Promise<unknown>;
+  updateMany: (args: { where: { id: { in: string[] } }; data: Record<string, unknown> }) => Promise<unknown>;
+  deleteMany: (args: { where: { id: { in: string[] } } }) => Promise<unknown>;
   findFirst: (args?: object) => Promise<{ id: string } | null>;
 };
 
@@ -88,7 +90,7 @@ export async function saveRecord(sectionSlug: string, id: string | null, form: F
     await delegate(section.model).create({ data });
   }
   revalidatePublic();
-  redirect(`/dashboard/${sectionSlug}`);
+  redirect(`/dashboard/${sectionSlug}?saved=1`);
 }
 
 export async function deleteRecord(sectionSlug: string, id: string) {
@@ -142,3 +144,34 @@ export async function deleteMessage(id: string) {
   redirect("/dashboard/messages");
 }
 
+
+function bulkIds(form: FormData): string[] {
+  return form.getAll("ids").map(String).filter(Boolean);
+}
+
+export async function bulkSetPublished(sectionSlug: string, published: boolean, form: FormData) {
+  await requireAdmin();
+  const section = getSection(sectionSlug);
+  if (!section || !section.publishable) throw new Error("Unknown section.");
+  const ids = bulkIds(form);
+  if (ids.length > 0) {
+    await delegate(section.model).updateMany({
+      where: { id: { in: ids } },
+      data: { published },
+    });
+  }
+  revalidatePublic();
+  redirect(`/dashboard/${sectionSlug}?saved=1`);
+}
+
+export async function bulkDelete(sectionSlug: string, form: FormData) {
+  await requireAdmin();
+  const section = getSection(sectionSlug);
+  if (!section) throw new Error("Unknown section.");
+  const ids = bulkIds(form);
+  if (ids.length > 0) {
+    await delegate(section.model).deleteMany({ where: { id: { in: ids } } });
+  }
+  revalidatePublic();
+  redirect(`/dashboard/${sectionSlug}?saved=1`);
+}

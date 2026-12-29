@@ -1,11 +1,24 @@
 import { getDb } from "@/lib/db";
-import { getAdminStatus } from "@/lib/admin-auth";
 import { SINGLETON_SECTIONS } from "@/lib/admin-sections";
-import { AdminShell } from "@/components/admin/AdminShell";
 import { RecordForm } from "@/components/admin/RecordForm";
+import { SavedBanner } from "@/components/admin/SavedBanner";
 import { saveSingleton } from "@/app/dashboard/actions";
 
-export async function SingletonPage({ slug }: { slug: string }) {
+const DESCRIPTIONS: Record<string, string> = {
+  contact:
+    "Email, GitHub, LinkedIn, location and CV link shown in the navbar, hero, footer and candidature page.",
+  profile:
+    "Your name, role, about text and profile photo. The photo uploads to Vercel Blob or takes a pasted URL.",
+  settings:
+    "Site name, canonical URL, availability line and the hero introduction in English and French.",
+};
+
+export async function SingletonPage({
+  slug, saved = false,
+}: {
+  slug: string;
+  saved?: boolean;
+}) {
   const section = SINGLETON_SECTIONS.find((entry) => entry.slug === slug);
   if (!section) return null;
   const db = getDb();
@@ -16,20 +29,20 @@ export async function SingletonPage({ slug }: { slug: string }) {
     }>)[section.model];
     record = await delegate.findFirst();
   }
-  const status = await getAdminStatus();
-  const email = status.state === "authorised" ? status.email : null;
   return (
-    <AdminShell email={email} active={slug}>
+    <>
       <h1 className="text-3xl font-semibold tracking-tight">{section.title}</h1>
-      <p className="mt-2 text-secondary">
-        One record, used across the public site when the database is connected.
+      <p className="mt-2 max-w-2xl leading-relaxed text-secondary">
+        {DESCRIPTIONS[slug] ??
+          "One record, used across the public site when the database is connected."}
       </p>
+      <SavedBanner show={saved} />
       <RecordForm
         fields={section.fields}
         record={record}
         action={saveSingleton.bind(null, slug)}
         submitLabel="Save"
       />
-    </AdminShell>
+    </>
   );
 }

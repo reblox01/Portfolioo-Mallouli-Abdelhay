@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { getAdminStatus, isClerkConfigured } from "@/lib/admin-auth";
-import { SetupNeeded, Unauthorised } from "@/components/admin/AdminShell";
+import { getDb } from "@/lib/db";
+import { AdminShell, SetupNeeded, Unauthorised } from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = {
   title: "Admin dashboard - Sohail Koutari",
@@ -16,14 +17,22 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const status = await getAdminStatus();
-  const content =
-    status.state === "setup-needed" ? (
-      <SetupNeeded missing={status.missing} />
-    ) : status.state === "unauthorised" ? (
-      <Unauthorised />
-    ) : (
-      children
+  let content: React.ReactNode;
+  if (status.state === "setup-needed") {
+    content = <SetupNeeded missing={status.missing} />;
+  } else if (status.state === "unauthorised") {
+    content = <Unauthorised />;
+  } else {
+    const db = getDb();
+    const unread = db
+      ? await db.contactMessage.count({ where: { read: false } }).catch(() => 0)
+      : 0;
+    content = (
+      <AdminShell email={status.email} unread={unread}>
+        {children}
+      </AdminShell>
     );
+  }
   return (
     <html lang="en">
       <body>
