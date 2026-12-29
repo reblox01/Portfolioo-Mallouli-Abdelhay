@@ -77,7 +77,7 @@ export async function Hero() {
           <div className={styles.sunrise} aria-hidden="true">
             <div className={styles.light} />
           </div>
-          <div data-gsap="hero-name"><NameMark placement="hero" name={profile.name} /></div>
+          <div data-gsap="hero-name" className="w-full"><NameMark placement="hero" name={profile.name} /></div>
         </div>
       </div>
     </section>

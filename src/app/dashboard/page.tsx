@@ -172,7 +172,7 @@ export default async function DashboardHome() {
       </section>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <section className="rounded-3xl border border-line bg-white p-5 sm:p-7" aria-label="Recent projects">
+        <section className="min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-7" aria-label="Recent projects">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-semibold">Recent projects</h2>
             <Link href="/dashboard/projects" className="text-sm font-medium underline underline-offset-4">
@@ -226,7 +226,7 @@ export default async function DashboardHome() {
           )}
         </section>
 
-        <section className="rounded-3xl border border-line bg-white p-5 sm:p-7" aria-label="Recent messages">
+        <section className="min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-7" aria-label="Recent messages">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-semibold">Recent messages</h2>
             <Link href="/dashboard/messages" className="text-sm font-medium underline underline-offset-4">

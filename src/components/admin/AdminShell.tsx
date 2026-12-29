@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { SignOutButton } from "@clerk/nextjs";
 import {
   Award, Briefcase, CircleHelp, ExternalLink, FolderGit2, GraduationCap,
-  Inbox, LayoutDashboard, LogOut, Mail, Menu, Plus, Search, Settings,
+  Inbox, LayoutDashboard, LogOut, Mail, Menu, Search, Settings,
   ShieldCheck, User, Wrench, X,
 } from "lucide-react";
 import { ADMIN_SECTIONS, SINGLETON_SECTIONS } from "@/lib/admin-sections";
@@ -24,11 +24,12 @@ const ICONS: Record<string, typeof FolderGit2> = {
 };
 
 export function AdminShell({
-  children, email, unread = 0,
+  children, email, unread = 0, clerkConfigured = true,
 }: {
   children: React.ReactNode;
   email: string | null;
   unread?: number;
+  clerkConfigured?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -101,14 +102,23 @@ export function AdminShell({
         >
           <ExternalLink className="size-4" aria-hidden="true" /> View public site
         </Link>
-        <SignOutButton redirectUrl="/">
-          <button
-            type="button"
-            className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+        {clerkConfigured ? (
+          <SignOutButton redirectUrl="/">
+            <button
+              type="button"
+              className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <LogOut className="size-4" aria-hidden="true" /> Sign out
+            </button>
+          </SignOutButton>
+        ) : (
+          <Link
+            href="/sign-in"
+            className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <LogOut className="size-4" aria-hidden="true" /> Sign out
-          </button>
-        </SignOutButton>
+            <LogOut className="size-4" aria-hidden="true" /> Sign in
+          </Link>
+        )}
         <p className="flex items-center gap-2 px-3 pt-3 text-xs leading-relaxed text-white/45">
           <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
           Guarded by ADMIN_USER_ID / ADMIN_EMAILS
@@ -177,24 +187,10 @@ export function AdminShell({
       )}
 
       <div className="min-w-0">
-        <div className="mx-auto hidden w-full max-w-6xl items-center justify-between gap-3 px-6 pt-6 lg:flex lg:px-10">
+        <div className="mx-auto hidden w-full max-w-6xl px-6 pt-6 lg:block lg:px-10">
           <p className="text-sm text-secondary">
             Portfolio admin. Published changes go live immediately, drafts stay hidden.
           </p>
-          <div className="flex gap-2">
-            <Link
-              href="/dashboard/projects/new"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-white"
-            >
-              <Plus className="size-4" aria-hidden="true" /> New project
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-white px-4 text-sm font-medium"
-            >
-              <ExternalLink className="size-4" aria-hidden="true" /> View site
-            </Link>
-          </div>
         </div>
         <main className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-10 lg:pt-6">{children}</main>
       </div>

@@ -14,7 +14,13 @@ import { routing } from "@/i18n/routing";
 const intlMiddleware = createMiddleware(routing);
 
 function isAdminRoute(pathname: string): boolean {
-  return pathname.startsWith("/dashboard") || pathname.startsWith("/sign-in");
+  return (
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/sign-in") ||
+    // Upload route handlers call Clerk auth(), which needs the
+    // middleware context, so /api/admin must not skip the proxy.
+    pathname.startsWith("/api/admin")
+  );
 }
 
 const clerkConfigured = Boolean(
@@ -38,6 +44,6 @@ export const config = {
   // in the string literal collapses to a plain dot and the matcher then
   // excludes every non-root path.
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\\..*).*)",
+    "/((?!api/(?!admin)|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\\..*).*)",
   ],
 };

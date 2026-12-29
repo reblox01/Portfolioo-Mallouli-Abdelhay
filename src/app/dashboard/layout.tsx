@@ -28,7 +28,7 @@ export default async function DashboardLayout({
       ? await db.contactMessage.count({ where: { read: false } }).catch(() => 0)
       : 0;
     content = (
-      <AdminShell email={status.email} unread={unread}>
+      <AdminShell email={status.email} unread={unread} clerkConfigured={isClerkConfigured()}>
         {children}
       </AdminShell>
     );

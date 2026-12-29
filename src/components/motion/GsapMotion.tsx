@@ -45,6 +45,7 @@ export function GsapMotion() {
             aria: "auto",
           });
           splits.push(split);
+          split.masks.forEach((mask) => mask.classList.add("gsap-mask"));
           const tl = gsap.timeline({
             defaults: { ease: "power4.out" },
           });
@@ -84,6 +85,7 @@ export function GsapMotion() {
               aria: "auto",
             });
             splits.push(split);
+            split.masks.forEach((mask) => mask.classList.add("gsap-mask"));
             gsap.from(split.words, {
               yPercent: 110,
               duration: 0.75,
