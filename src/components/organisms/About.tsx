@@ -140,6 +140,7 @@ export async function About() {
                   alt={profile.name}
                   width={460}
                   height={460}
+                  loading="eager"
                   className="size-24 shrink-0 rotate-[-2deg] rounded-2xl border border-line object-cover shadow-lift sm:size-32"
                 />
                 <div className="min-w-0">
@@ -155,6 +156,7 @@ export async function About() {
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line px-5 py-4 sm:px-6">
+                <span className="rounded-2xl bg-surface-dark px-2 py-1.5">
                 <SocialLinks
                   labels={socialLabels}
                   hrefs={{
@@ -163,6 +165,7 @@ export async function About() {
                     email: `mailto:${profile.contact.email}`,
                   }}
                 />
+                </span>
                 <span className="rounded-full bg-primary px-3 py-1.5 font-mono text-micro font-semibold text-ink">
                   {profile.availability}
                 </span>
