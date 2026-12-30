@@ -18,7 +18,9 @@
     "downloadResume": "Download CV",
     "backToTop": "Back to top",
     "skipToContent": "Skip to content",
-    "language": "Language"
+    "language": "Language",
+    "pullCordDark": "Pull the cord for dark mode",
+    "pullCordLight": "Pull the cord for light mode"
   },
   "footer": {
     "label": "Footer",
@@ -54,7 +56,13 @@
     "viewAll": "View all {count} certificates",
     "title": "Certifications",
     "subtitle": "Open a certificate to see the details.",
-    "close": "Close"
+    "close": "Close",
+    "kicker": "Certificate wall",
+    "heading": "Proof, framed.",
+    "sub": "Real certificates from real issuers. No invented credential IDs, no dates I cannot back up.",
+    "empty": "No certificates published yet.",
+    "verify": "Verify",
+    "issued": "Issued"
   },
   "journey": {
     "title": "My journey",
@@ -216,7 +224,11 @@
     "kicker": "Work gallery",
     "bold": "no boring portfolio",
     "sub": "Real products, shown how they actually look. Every tile is a shipped surface, not a mockup.",
-    "archive": "Full archive"
+    "archive": "Full archive",
+    "all": "All",
+    "filterLabel": "Filter projects by category",
+    "scene": "Scene",
+    "empty": "No projects in this category yet."
   },
   "projects": {
     "metaTitle": "Projects",

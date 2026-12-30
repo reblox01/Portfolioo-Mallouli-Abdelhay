@@ -194,7 +194,13 @@
     "close": "Fermer",
     "subtitle": "Ouvrez un certificat pour voir le détail.",
     "title": "Certifications",
-    "viewAll": "Voir les {count} certificats"
+    "viewAll": "Voir les {count} certificats",
+    "kicker": "Mur de certificats",
+    "heading": "Des preuves, encadrées.",
+    "sub": "Des certificats réels, des émetteurs réels. Aucun identifiant inventé, aucune date que je ne peux pas prouver.",
+    "empty": "Aucun certificat publié pour le moment.",
+    "verify": "Vérifier",
+    "issued": "Délivré"
   },
   "common": {
     "emailCopied": "Email copié dans le presse-papiers"
@@ -287,7 +293,9 @@
     "primary": "Navigation principale",
     "skills": "Compétences",
     "skipToContent": "Aller au contenu",
-    "work": "Projets"
+    "work": "Projets",
+    "pullCordDark": "Tirez le cordon pour le mode sombre",
+    "pullCordLight": "Tirez le cordon pour le mode clair"
   },
   "notFound": {
     "description": "Le lien est peut-être obsolète, ou la page a été déplacée. Tout le travail est toujours ici.",
@@ -322,7 +330,11 @@
     "kicker": "Galerie de projets",
     "bold": "aucun portfolio ennuyeux",
     "sub": "Des produits réels, montrés tels qu'ils sont. Chaque tuile est une surface livrée, pas une maquette.",
-    "archive": "Archive complète"
+    "archive": "Archive complète",
+    "all": "Tout",
+    "filterLabel": "Filtrer les projets par catégorie",
+    "scene": "Scène",
+    "empty": "Aucun projet dans cette catégorie pour le moment."
   },
   "skills": {
     "ai": "Agents IA",
