@@ -45,7 +45,10 @@
   },
   "evidence": {
     "title": "Skills",
-    "languages": "Languages"
+    "languages": "Languages",
+    "kicker": "Evidence",
+    "languagesSub": "Arabic, English, French",
+    "certsSub": "AI fluency and prompt engineering, verified issuers"
   },
   "certifications": {
     "viewAll": "View all {count} certificates",
@@ -202,12 +205,18 @@
         "question": "Do you take on freelance work?",
         "answer": "Yes, through BghitCode, my freelance agency. Send me a short brief and your deadline and I will tell you honestly if it fits."
       }
-    ]
+    ],
+    "kicker": "Before you ask",
+    "sub": "Straight answers, no brochure copy."
   },
   "showcase": {
     "viewProject": "View project",
     "heading": "Selected projects",
-    "viewAll": "View all {count} projects"
+    "viewAll": "View all {count} projects",
+    "kicker": "Work gallery",
+    "bold": "no boring portfolio",
+    "sub": "Real products, shown how they actually look. Every tile is a shipped surface, not a mockup.",
+    "archive": "Full archive"
   },
   "projects": {
     "metaTitle": "Projects",
@@ -297,7 +306,20 @@
     "paragraphs": [
       "My foundation is full-stack development, trained at OFPPT and sharpened by shipping real products for real clients through BghitCode, my freelance agency. Now I specialise in cybersecurity at EMSI Casablanca, graduating 2028.",
       "The thread through everything I build is trust: agents that ask before they act, platforms that judge proof of work over promises, and systems that stay auditable under pressure."
-    ]
+    ],
+    "kicker": "The operator",
+    "agentTitle": "Agent systems",
+    "agentSub": "Built, shipped, and guarded. Agents that ask before they act.",
+    "statProjects": "Projects shipped",
+    "statWins": "Impact Track, 1st place",
+    "statWinsNote": "9atra, ranked 2nd overall",
+    "statCerts": "Certifications",
+    "statRole": "VP Projects, Enactus EMSI Casa",
+    "learnmuse": "Skill pack for Muse agents",
+    "redmuse": "Pentesting skill pack, approval gated",
+    "heymuse": "Social platform for Muses",
+    "statusLive": "Live",
+    "statusDev": "In development"
   },
   "common": {
     "emailCopied": "Email copied to clipboard"

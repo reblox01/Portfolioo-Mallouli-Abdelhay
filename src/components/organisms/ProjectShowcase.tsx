@@ -1,104 +1,122 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowUpRight } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowUpRight01Icon, Layers01Icon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/atoms/Container";
-import { ButtonLink } from "@/components/atoms/Button";
-import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { ProjectShowcaseCard } from "@/components/molecules/ProjectShowcaseCard";
-import { localisedPath } from "@/i18n/routing";
-import { Reveal } from "@/components/motion/Reveal";
+import { ScrambleText } from "@/components/atoms/ScrambleText";
+import { Link } from "@/i18n/navigation";
 import { getPublicFeaturedProjects, getPublicProjects } from "@/lib/content-db";
 
 /**
- * Column spans on a 14-track bed, cycling 9/5 then 5/9.
+ * Work gallery wall. Recordmee masonry of real website surfaces on a
+ * Refs style dark stage, Lummi bold headline treatment, Component
+ * Gallery museum labels on every tile. Hero above stays untouched;
+ * this section is the first scene after it.
  *
- * Fourteen columns rather than twelve is what makes the asymmetry work: 9+5
- * splits the row roughly 64/36, a ratio that reads as deliberate composition.
- * The same split on twelve columns lands on 8+4, which is exactly two thirds
- * and reads as a plain sidebar layout instead.
- *
- * Alternating the wide tile between left and right stops the grid settling
- * into a rhythm the eye can predict and skip past.
+ * Varied spans and tile heights keep the wall from reading as a plain
+ * card grid: wide, narrow, narrow, wide, with heights stepping down
+ * and back up like a gallery hang.
  */
 const SPANS = [
-  "sm:col-span-7 lg:col-span-9",
-  "sm:col-span-7 lg:col-span-5",
-  "sm:col-span-7 lg:col-span-5",
-  "sm:col-span-7 lg:col-span-9",
+  "sm:col-span-7 lg:col-span-8 [--tile:clamp(15rem,72vw,21rem)] lg:[--tile:26rem]",
+  "sm:col-span-7 lg:col-span-6 [--tile:clamp(15rem,72vw,21rem)] lg:[--tile:20rem] lg:mt-14",
+  "sm:col-span-7 lg:col-span-6 [--tile:clamp(15rem,72vw,21rem)] lg:[--tile:20rem]",
+  "sm:col-span-7 lg:col-span-8 [--tile:clamp(15rem,72vw,21rem)] lg:[--tile:26rem] lg:-mt-14",
 ] as const;
 
-/** `sizes` must track SPANS, or the browser fetches the wrong candidate. */
 const SIZES = [
-  "(min-width: 1024px) 64vw, (min-width: 640px) 50vw, 100vw",
-  "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw",
-  "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw",
-  "(min-width: 1024px) 64vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 58vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 58vw, (min-width: 640px) 50vw, 100vw",
 ] as const;
 
-/**
- * Image-led grid of featured work.
- *
- * This is the visual hook and the only project surface on the home page —
- * imagery first, with the written detail living on each case-study route.
- */
 export async function ProjectShowcase() {
   const locale = await getLocale();
   const t = await getTranslations("showcase");
   const featured = await getPublicFeaturedProjects(locale);
   const allProjects = await getPublicProjects(locale);
+  const categories = [...new Set(featured.flatMap((p) => p.categories))].slice(0, 6);
 
   return (
-    <section
-      id="work"
-      className="py-section-sm md:py-section"
-    >
-      <Container>
-        <SectionHeading title={t("heading")} />
-        <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 sm:mt-8 sm:grid-cols-14 lg:gap-5">
-          {featured.slice(0, 4).map((project, index) => {
-            const spanClass =
-              featured.length === 1
-                ? "col-span-1 sm:col-span-14 [--tile:clamp(18rem,55vw,37.5rem)]"
-                : `${SPANS[index % SPANS.length]} [--tile:clamp(15rem,74vw,23rem)] sm:[--tile:clamp(15rem,34vw,20rem)] lg:[--tile:clamp(19rem,31vw,25rem)]`;
-            const sizeValue =
-              featured.length === 1
-                ? "(min-width: 1024px) 90vw, 100vw"
-                : SIZES[index % SIZES.length];
-
-            return (
-              <Reveal
-                key={project.slug}
-                delay={index * 0.05}
-                offset={16}
-                className={spanClass}
+    <section id="work" className="relative overflow-hidden bg-surface-dark text-white">
+      {/* Grid paper, Component Gallery style, on the dark stage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.55] [background-image:linear-gradient(#ffffff0d_1px,transparent_1px),linear-gradient(90deg,#ffffff0d_1px,transparent_1px)] [background-size:56px_56px]"
+      />
+      {/* Cyan stage glow, existing accent only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[42rem] max-w-none -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"
+      />
+      <Container className="relative z-10 py-section-sm md:py-section">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-3xl">
+            <p className="flex items-center gap-2 font-mono text-micro tracking-[0.25em] text-primary uppercase">
+              <HugeiconsIcon icon={Layers01Icon} size={15} strokeWidth={1.8} aria-hidden="true" />
+              {t("kicker")} · SCENE 01
+            </p>
+            <h2
+              data-gsap="split"
+              className="mt-3 text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.04em] lowercase"
+            >
+              {t("bold")}
+            </h2>
+            <p className="mt-4 max-w-xl text-body leading-relaxed text-white/70">
+              {t("sub")}
+            </p>
+          </div>
+          <div className="flex max-w-sm flex-wrap gap-2">
+            {categories.map((category) => (
+              <span
+                key={category}
+                className="rounded-full border border-white/20 px-3 py-1.5 font-mono text-micro text-white/75"
               >
-                {/*
-                 * No `priority`: this grid sits below the fold on every
-                 * viewport, so eager-loading it would compete with the hero for
-                 * the preload slot without ever being the LCP element.
-                 */}
-                <ProjectShowcaseCard
-                  project={project}
-                  sizes={sizeValue}
-                  className="h-full"
-                />
-              </Reveal>
-            );
-          })}
+                {category}
+              </span>
+            ))}
+          </div>
         </div>
 
-        {/*
-         * The only route to the full archive now that the case-study section
-         * is gone — without it the four featured tiles are a dead end.
-         */}
-        <Reveal delay={0.1} className="mt-8 sm:mt-10">
-          <ButtonLink href={localisedPath("/projects", locale)} variant="secondary" className="min-h-12 max-sm:w-full">
-            {t("viewAll", { count: allProjects.length })}
-            <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-14 lg:gap-6">
+          {featured.slice(0, 4).map((project, index) => (
+            <div
+              key={project.slug}
+              className={
+                featured.length === 1
+                  ? "col-span-1 sm:col-span-14 [--tile:clamp(18rem,55vw,32rem)]"
+                  : SPANS[index % SPANS.length]
+              }
+            >
+              <ProjectShowcaseCard
+                project={project}
+                index={index}
+                sizes={featured.length === 1 ? "(min-width: 1024px) 90vw, 100vw" : SIZES[index % SIZES.length]}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6">
+          <p className="font-mono text-micro tracking-widest text-white/50 uppercase">
+            {t("heading")} · {allProjects.length}
+          </p>
+          <Link
+            prefetch={false}
+            href="/projects"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-ink transition-transform duration-200 motion-safe:hover:-translate-y-0.5 max-sm:w-full max-sm:justify-center"
+          >
+            <ScrambleText text={t("viewAll", { count: allProjects.length })} />
+            <HugeiconsIcon
+              icon={ArrowUpRight01Icon}
+              size={18}
+              strokeWidth={2}
               aria-hidden="true"
+              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
-          </ButtonLink>
-        </Reveal>
+          </Link>
+        </div>
       </Container>
     </section>
   );

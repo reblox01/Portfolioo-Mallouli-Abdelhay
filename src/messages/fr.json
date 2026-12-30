@@ -8,7 +8,20 @@
     "paragraphs": [
       "Ma base est le développement full-stack, appris à l'OFPPT et renforcé par des produits réels livrés à de vrais clients via BghitCode, mon agence freelance. Je me spécialise aujourd'hui en cybersécurité à l'EMSI Casablanca, diplômé en 2028.",
       "Le fil conducteur de tout ce que je construis, c'est la confiance : des agents qui demandent avant d'agir, des plateformes qui jugent la preuve par le travail plutôt que les promesses, et des systèmes qui restent auditables sous pression."
-    ]
+    ],
+    "kicker": "L'opérateur",
+    "agentTitle": "Systèmes d'agents",
+    "agentSub": "Construits, livrés, encadrés. Des agents qui demandent avant d'agir.",
+    "statProjects": "Projets livrés",
+    "statWins": "Impact Track, 1re place",
+    "statWinsNote": "9atra, classé 2e au général",
+    "statCerts": "Certifications",
+    "statRole": "VP Projets, Enactus EMSI Casa",
+    "learnmuse": "Pack de compétences pour agents Muse",
+    "redmuse": "Pack pentest, validation obligatoire",
+    "heymuse": "Plateforme sociale pour Muses",
+    "statusLive": "En ligne",
+    "statusDev": "En développement"
   },
   "candidature": {
     "availability": "Disponible pour {modes}. L'email reste le moyen le plus rapide de me joindre.",
@@ -188,7 +201,10 @@
   },
   "evidence": {
     "languages": "Langues",
-    "title": "Compétences"
+    "title": "Compétences",
+    "kicker": "Preuves",
+    "languagesSub": "Arabe, anglais, français",
+    "certsSub": "IA et prompt engineering, émetteurs vérifiés"
   },
   "faq": {
     "items": [
@@ -205,7 +221,9 @@
         "question": "Acceptez-vous des missions freelance ?"
       }
     ],
-    "title": "Questions fréquentes"
+    "title": "Questions fréquentes",
+    "kicker": "Avant de demander",
+    "sub": "Des réponses directes, sans langue de bois."
   },
   "footer": {
     "allProjects": "Tous les projets",
@@ -300,7 +318,11 @@
   "showcase": {
     "heading": "Projets sélectionnés",
     "viewAll": "Voir les {count} projets",
-    "viewProject": "Voir le projet"
+    "viewProject": "Voir le projet",
+    "kicker": "Galerie de projets",
+    "bold": "aucun portfolio ennuyeux",
+    "sub": "Des produits réels, montrés tels qu'ils sont. Chaque tuile est une surface livrée, pas une maquette.",
+    "archive": "Archive complète"
   },
   "skills": {
     "ai": "Agents IA",
