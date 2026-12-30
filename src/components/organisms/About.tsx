@@ -180,7 +180,7 @@ export async function About() {
               />
               <div className="relative flex items-center gap-5">
                 {/* Agent orb */}
-                <div aria-hidden="true" className="relative grid size-24 shrink-0 place-items-center">
+                <div aria-hidden="true" data-gsap="orb" className="relative grid size-24 shrink-0 place-items-center">
                   <span className="absolute inset-0 rounded-full border border-primary/40 motion-safe:animate-ping [animation-duration:2.8s]" />
                   <span className="absolute inset-2 rounded-full border border-white/20" />
                   <span className="size-14 rounded-full bg-[radial-gradient(circle_at_32%_30%,#bff3ff,#00d4ff_45%,#0b3b4a_100%)] shadow-[0_0_36px_#00d4ff66]" />

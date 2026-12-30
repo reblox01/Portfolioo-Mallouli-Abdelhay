@@ -14,6 +14,7 @@ import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
  * - data-gsap="reveal"      ScrollTrigger.batch card/row reveal
  * - data-gsap="parallax"    scrubbed cover parallax inside its frame
  * - data-gsap-count="42"    count up on scroll, suffix in data-gsap-suffix
+ * - data-gsap="orb"         gentle float loop for the agent orb
  *
  * Content is visible without JS: every tween uses from(), initial
  * states are set by GSAP only, and prefers-reduced-motion skips the
@@ -172,6 +173,19 @@ export function GsapMotion() {
               onComplete: () => {
                 element.textContent = prefix + target.toFixed(decimals) + suffix;
               },
+            });
+          });
+
+        // Agent orb: slow float, transform only, killed on revert.
+        document
+          .querySelectorAll<HTMLElement>('[data-gsap="orb"]')
+          .forEach((orb) => {
+            gsap.to(orb, {
+              y: -8,
+              duration: 2.6,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
             });
           });
 
