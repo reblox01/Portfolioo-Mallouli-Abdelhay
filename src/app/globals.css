@@ -411,3 +411,123 @@ footer { --section-height: 38rem; }
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ---------- PullCord theme ---------- */
+/* Light sections flip dark; already-dark stages (hero, showcase,
+   journey header, footer) keep their ground. Tokens do most of the
+   work, scoped overrides catch hard-coded light fills. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0b0d0e;
+  --color-card: #15181a;
+  --color-subtle: #101314;
+  --color-hover: #1b1f22;
+  --color-ink: #f2f0eb;
+  --color-secondary: #e8e6e0;
+  --color-muted: #a7adb3;
+  --color-line: #ffffff1f;
+  --color-line-strong: #ffffff38;
+  --color-accent: #00d4ff;
+  --color-accent-hover: #38e0ff;
+  --shadow-subtle: 0 2px 6px 0 rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 8px 24px -6px rgb(0 0 0 / 0.65);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Crossfade the flip, transform and layout untouched. */
+body,
+main section,
+main section :is(div, article, a, button, summary) {
+  /* Color excluded on purpose: transitioning inherited color leaves
+     heading text stuck dark on dark in WebKit. Backgrounds crossfade,
+     text flips with the tokens and stays readable. */
+  transition-property: background-color, border-color;
+  transition-duration: 450ms;
+  transition-timing-function: ease;
+}
+
+html[data-theme="dark"] :is(#about, #skills, #faq, #certificates) .bg-white,
+html[data-theme="dark"] :is(#about, #skills, #faq, #certificates) [class*="bg-[#f7f5f0]"] {
+  background-color: #15181a;
+}
+
+html[data-theme="dark"] #about {
+  background-color: #0e1113;
+}
+
+html[data-theme="dark"] :is(#about, #skills, #faq, #certificates) [class*="linear-gradient(#000000"] {
+  background-image: linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+}
+
+html[data-theme="dark"] :is(#skills, #faq, #certificates) [class*="hover:bg-[#f7f5f0]"]:hover {
+  background-color: #1b1f22;
+}
+
+/* Project archive and case-study light surfaces follow the tokens. */
+html[data-theme="dark"] main .bg-white\/60 {
+  background-color: rgb(21 24 26 / 0.7);
+}
+
+/* ---------- Project scenes ---------- */
+@keyframes scene-enter {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scene-enter {
+  animation: scene-enter 650ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-enter {
+    animation: none;
+  }
+}
+
+/* Imgrain grain texture, hand-rolled SVG noise, no external asset. */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* FeralUI Hologram inspiration: foil sheen sweeping certificate cards. */
+.holo-card {
+  position: relative;
+  overflow: hidden;
+}
+.holo-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgb(0 212 255 / 0.22) 44%,
+    rgb(167 139 250 / 0.2) 52%,
+    rgb(255 204 0 / 0.16) 58%,
+    transparent 70%
+  );
+  transform: translateX(-65%) rotate(4deg);
+  transition: transform 700ms cubic-bezier(0, 0, 0.2, 1);
+}
+.holo-card:hover::after,
+.holo-card:focus-visible::after {
+  transform: translateX(65%) rotate(4deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-card::after {
+    transition: none;
+  }
+}

@@ -170,7 +170,7 @@ function buildStructuredData({
 }
 
 export const viewport: Viewport = {
-  colorScheme: "light",
+  colorScheme: "light dark",
   /*
    * Matches --color-canvas so mobile browser chrome blends with the page.
    * This read #f8fafc — a cool slate from an earlier palette — against a warm
@@ -221,6 +221,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       className={`${manrope.variable} ${plexMono.variable} ${inter.variable} h-full`}
+      suppressHydrationWarning
     >
       {/*
        * `suppressHydrationWarning` covers attributes that browser extensions
@@ -233,6 +234,12 @@ export default async function RootLayout({
        * the tree still surfaces normally.
        */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('sohail-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}else if(matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark'}}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           /* Serialised from structured literals we control — no untrusted input. */
