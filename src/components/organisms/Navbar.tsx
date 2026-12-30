@@ -10,6 +10,7 @@ import { Container } from "@/components/atoms/Container";
 import { ButtonLink } from "@/components/atoms/Button";
 import { Logo } from "@/components/atoms/Logo";
 import { LocaleSwitcher } from "@/components/molecules/LocaleSwitcher";
+import { ScrambleText } from "@/components/atoms/ScrambleText";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { NAV_LINKS, SECTION_IDS, SITE } from "@/data/content";
 
@@ -188,7 +189,7 @@ export function Navbar({
                   >
                     {/* Label by id, so the data keeps the structure and the
                         catalogue keeps the words. */}
-                    {t(link.id)}
+                    <ScrambleText text={t(link.id)} />
                     {active && (
                       <span
                         ref={underline}
@@ -258,7 +259,7 @@ export function Navbar({
                       aria-current={trackSections && activeSection === link.id ? "location" : undefined}
                       className="border-t border-white/10 py-3.5 text-base text-white/85 hover:text-white aria-current:text-primary"
                     >
-                      {t(link.id)}
+                      <ScrambleText text={t(link.id)} />
                     </SectionLink>
                   ))}
                   <Link prefetch={false}
