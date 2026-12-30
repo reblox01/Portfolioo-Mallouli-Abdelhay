@@ -12,9 +12,30 @@ const CertificationsDialog = dynamic(
   { ssr: false },
 );
 
-export function CertificationsButton({ certifications }: { certifications: Certification[] }) {
+export function CertificationsButton({ certifications, variant = "full" }: { certifications: Certification[]; variant?: "full" | "compact" }) {
   const t = useTranslations("certifications");
   const [open, setOpen] = useState(false);
+
+
+  if (variant === "compact") {
+    return (
+      <>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className="group inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-card px-6 font-semibold text-ink transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:border-primary"
+        >
+          <HugeiconsIcon icon={Certificate01Icon} size={18} strokeWidth={1.8} aria-hidden="true" />
+          {t("viewAll", { count: certifications.length })}
+          <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </button>
+        {open && (
+          <CertificationsDialog open={open} certifications={certifications} onClose={() => setOpen(false)} />
+        )}
+      </>
+    );
+  }
 
   return (
     <>

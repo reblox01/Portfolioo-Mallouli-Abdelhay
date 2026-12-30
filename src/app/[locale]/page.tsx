@@ -6,6 +6,7 @@ import { Hero } from "@/components/organisms/Hero";
 import { ProjectShowcase } from "@/components/organisms/ProjectShowcase";
 import { About } from "@/components/organisms/About";
 import { FAQ } from "@/components/organisms/FAQ";
+import { Certificates } from "@/components/organisms/Certificates";
 import { getPublicMilestones } from "@/lib/content-db";
 import { getTranslations } from "next-intl/server";
 import type { Milestone } from "@/utils/career";
@@ -56,6 +57,7 @@ export default async function Home({
       <About />
       <Journey dbMilestones={dbMilestones} />
       <Bento />
+      <Certificates />
       <FAQ />
     </PageShell>
   );

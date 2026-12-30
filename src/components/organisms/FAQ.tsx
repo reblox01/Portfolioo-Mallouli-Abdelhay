@@ -23,7 +23,7 @@ export async function FAQ() {
         <div className="lg:sticky lg:top-28">
           <p className="flex items-center gap-2 font-mono text-micro tracking-[0.25em] text-muted uppercase">
             <HugeiconsIcon icon={HelpCircleIcon} size={15} strokeWidth={1.8} aria-hidden="true" />
-            {t("kicker")} · SCENE 05
+            {t("kicker")} · SCENE 06
           </p>
           <h2
             data-gsap="split"
